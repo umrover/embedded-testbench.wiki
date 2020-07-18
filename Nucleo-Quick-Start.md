@@ -14,7 +14,7 @@ ST’s Cube IDE is built off of the Eclipse IDE. Upon creating a new “STM32 Pr
 STM32 processors typically use no operating system, and such behave much like an Arduino. At a basic level, their functionality is to run the main.c code that is flashed to their memory. Cube IDE will populate the main.c with the standard set of code necessary to get the MCU started. (RTOS is an option, but MRover firmware shouldn’t be complex enough to necessitate RTOS)
 Changing the MCU configuration in the device configuration tool should ask the developer whether or not to “Generate Code?” Select yes, because this will prompt CubeIDE to regenerate the code necessary to set up the MCU as desired.
 CubeIDE often uses HAL functions or rarely LL functions to accomplish this, and will clearly mark all the pregenerated code with comments.
- # STM32 Libraries
+# STM32 Libraries
 HAL stands for Hardware Abstraction Layer. It is a library written by ST, available from Cube IDE, that provides interface functions that will control the STM32 MCU’s hardware. By abstracting away the MCU model-specific details of hardware control, code using HAL functions should be easily ported between STM32 MCU’s within the same lineup. For example, the entire STM32F4 series of MCU’s are controlled using the same HAL library.
 HAL functions will do runtime checks for hardware faults. For example, if the I2C module of the MCU is locked in an inoperable state, the next I2C related HAL function will detect the issue.
 LL (Low-level) APIs are also available. They are a fast, light-weight, closer-to-hardware layer that developers can use to control the MCU hardware. They are, however, meant for embedded system experts, and it recommended the MCU hardware be entirely controlled by HAL functions.
