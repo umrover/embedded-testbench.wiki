@@ -12,17 +12,24 @@ Nucleos are often cheap (~$10 for a Nucleo-F303RE). The board breaks out all the
 ST’s Cube IDE is built off of the Eclipse IDE. Upon creating a new “STM32 Project”, the IDE will prompt the user to select a STM32 MCU. The IDE should automatically preload all relevant HAL libraries (discussed later) into the project workspace and generate the proper initialization code. A .ioc file is also generated, which when viewed in ST’s custom “Device Configuation Tool” perspective, allows the user to interactively control various features of the MCU. An example of this perspective is shown in Figure 3. CubeIDE will use the settings specified in the .ioc file to automatically generate code for the STM32’s firmware.
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/CubeIDE.png)
 STM32 processors typically use no operating system, and such behave much like an Arduino. At a basic level, their functionality is to run the main.c code that is flashed to their memory. Cube IDE will populate the main.c with the standard set of code necessary to get the MCU started. (RTOS is an option, but MRover firmware shouldn’t be complex enough to necessitate RTOS)
+
 Changing the MCU configuration in the device configuration tool should ask the developer whether or not to “Generate Code?” Select yes, because this will prompt CubeIDE to regenerate the code necessary to set up the MCU as desired.
 CubeIDE often uses HAL functions or rarely LL functions to accomplish this, and will clearly mark all the pregenerated code with comments.
 # STM32 Libraries
 HAL stands for Hardware Abstraction Layer. It is a library written by ST, available from Cube IDE, that provides interface functions that will control the STM32 MCU’s hardware. By abstracting away the MCU model-specific details of hardware control, code using HAL functions should be easily ported between STM32 MCU’s within the same lineup. For example, the entire STM32F4 series of MCU’s are controlled using the same HAL library.
 HAL functions will do runtime checks for hardware faults. For example, if the I2C module of the MCU is locked in an inoperable state, the next I2C related HAL function will detect the issue.
+
 LL (Low-level) APIs are also available. They are a fast, light-weight, closer-to-hardware layer that developers can use to control the MCU hardware. They are, however, meant for embedded system experts, and it recommended the MCU hardware be entirely controlled by HAL functions.
+
 HAL and LL functions are documented thoroughly but shallowly. What this means is that the documentation definitely contains and explains every HAL/LL function that exists, but only brief, high-level explanations are provided. There is the assumption that STM32 developers understand coding principles such as callbacks and interrupts. There is also the expectation that STM32 developers are familiar with the interface peripherals they are controlling.
 # ST-Link
 The USB connection on the Nucleo is actually a connection to the removable section of the board called the ST-Link. The ST-Link is able to flash firmware to the MCU, and control debugging related interface peripherals on the MCU. Removal of the ST-Link also removes the capability to do firmware flashing and live debugging through USB.
+
 ST has written the USB drivers for the ST-Link in a clever way. Upon connecting a Nucleo to a computer through USB, the Nucleo will appear as an external hard drive to the computer. The most basic way to flash the MCU with firmware is to copy the firmware compiled as a binary file into this “external hard drive”. The ST-Link will automatically flash the MCU with the binary, and the MCU begins executing once that is done.
+
 A more streamlined way to flash code to the Nucleo is through CubeIDE. There is, of course, the standard “build” button that most C++ IDE’s have – responsible for compiling the main.c, main.h, other developer-written files, and necessary HAL functions into a single executable. CubeIDE also has a “debug” button, which will build the executable and also send it directly to the Nucleo connected to the computer at the moment. 
+
 Using this function will also connect the CubeIDE to all the ST-Link’s debugging functionalities. This way, the MCU is controllable through CubeIDE with standard debugging steps. This includes pausing at breakpoints, stepping forward, stepping in, stepping out, continuing, etc… Debugging a Nucleo with active interface peripherals is dangerous, however – there is a good chance that the interface peripheral will enter faulty states because the MCU is not operating with normal execution flows.
+
 Note that there are two build options – debug and release. Debug builds are more helpful when debugging, and release builds are optimized for speed – up to several orders of magnitude faster
 
