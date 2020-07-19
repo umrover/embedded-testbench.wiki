@@ -50,5 +50,6 @@ Hardware implemented interfaces have a number of advantages
 * They don't require processor cycles to operate
 * They use system clocks and their own state registers, isolating their performance from the rest of the MCU
 * They only trigger interrupts when meaningful events happen
+
 Controlling hardware interface peripherals typically involves writing to and reading from control registers. HAL/LL functions take care of this, abstracting the hardware away from the interfacing. Most interface peripherals can be controlled entirely through HAL functions, though the control registers can be written to by a developer if necessary.
 
