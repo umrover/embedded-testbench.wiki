@@ -29,7 +29,7 @@ Push this new branch to github \
 To make changes to your code, make sure you are always in the branch you are working on \
 `$ git branch` \
 displays all the branches of the repo, your feature branch should be bolded, if not switch to the branch \
-`git checkout <branch-name>`
+`$ git checkout <branch-name>`
 
 Once you are finished making changes to your code, commit and push them to github \
 `$ git commit -am" <meaningful message>"` \
