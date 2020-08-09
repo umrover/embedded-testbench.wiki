@@ -32,7 +32,7 @@ displays all the branches of the repo, your feature branch should be bolded, if 
 `git checkout <branch-name>`
 
 Once you are finished making changes to your code, commit and push them to github \
-`$ git commit -am" <meaningful message>` \
+`$ git commit -am" <meaningful message>"` \
 `$ git push origin <branch-name>`
 
 #### Merging Your Branch with Master 
