@@ -35,6 +35,14 @@ Once you are finished making changes to your code, commit and push them to githu
 `$ git commit -am" <meaningful message>"` \
 `$ git push origin <branch-name>`
 
+#### Adding To The Wiki 
+In order to add to the embedded-testbench wiki, you must have write access to the repo (contact the ESW subteam lead if you don't) 
+
+Go to the wiki tab and in the upper right hand corner press either the Edit and New Page buttons to begin making changes. \
+The wiki is written in markdown. [Here](https://www.markdownguide.org/cheat-sheet/) is a common markdown resource we use on ESW. \
+For adding images, you will need to make a folder in the repo with the image file in it, and link that in the wiki page as you \
+with any other image in markdown. 
+
 #### Merging Your Branch with Master 
 This should not ever be done independently \
 `$ git checkout master` \
