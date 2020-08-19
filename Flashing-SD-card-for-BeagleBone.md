@@ -33,9 +33,9 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 3. Open up Etcher and flash the Debian image to the SD card
 
-   - Click on where it says "Flash from file", then navigate to your downloads folder and select the debian image you just downloaded
-   - From there it should auto fill the target as the SD card, however you should double check to make sure you are flashing to the SD card in the middle target section
-   - Just click "Flash!" and let it do its thing, this should take a couple of minutes
+   1. Click on where it says "Flash from file", then navigate to your downloads folder and select the debian image you just downloaded
+   2. From there it should auto fill the target as the SD card, however you should double check to make sure you are flashing to the SD card in the middle target section
+   3. Just click "Flash!" and let it do its thing, this should take a couple of minutes
 
 4. Eject the SD card from your computer and insert it to the BeagleBone
 
@@ -43,11 +43,11 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
    ![BealgeBone LEDS](https://github.com/umrover/embedded-testbench/blob/sd_card_beaglebone/sd_card_beaglebone_pictures/BBB.png)
 
-   - The USR0 LED is called the "heartbeat LED", so look for this LED to be beating at a steady pace to know when the BeagleBone is fully booted up
+   1. The USR0 LED is called the "heartbeat LED", so look for this LED to be beating at a steady pace to know when the BeagleBone is fully booted up
 
 6. Now setup the BeagleBone to connect to the internet (note - we currently don't know a way of connecting the BeagleBone to the internet over USB on macOS)
 
-   - [BeagleBone internet tutorial](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
+   1. [BeagleBone internet tutorial](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
 
 7. Ensure you are connected to the BeagleBone using your SSH client of choice
 
