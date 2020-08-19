@@ -5,8 +5,8 @@
 3. On your computer, note the new device listed in the adapter settings page.  This is the BeagleBone's network adapter
 4. On the computer, edit your current network device's (Ethernet/Wifi) properties
   1. Under sharing, check "Allow other users to connect through this computers..."
-         1. If already checked, uncheck.  Choose the BeagleBone from the dropdown (under "Home networking connection")
-  2. Select the BeagleBone network adapter from dropdown
+         1. 1. If already checked, uncheck.  Choose the BeagleBone from the dropdown (under "Home networking connection")
+  1. Select the BeagleBone network adapter from dropdown
 7. On your computer, edit the BeagleBone's network adapter properties
   1. Under Networking, scroll to "Internet Protocol Version 4 (TCP/IPv4)" and select it. Enter its properties
          1. Select "Use the following IP address".  Changer the IP address to `192.168.7.1`
