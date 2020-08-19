@@ -4,21 +4,21 @@
 2. Power on the BeagleBone and connect to your computer
 3. On your computer, note the new device listed in the adapter settings page.  This is the BeagleBone's network adapter
 4. On the computer, edit your current network device's (Ethernet/Wifi) properties
-  5. Under sharing, check "Allow other users to connect through this computers..."
+  1. Under sharing, check "Allow other users to connect through this computers..."
          1. If already checked, uncheck.  Choose the BeagleBone from the dropdown (under "Home networking connection")
-  6. Select the BeagleBone network adapter from dropdown
+  2. Select the BeagleBone network adapter from dropdown
 7. On your computer, edit the BeagleBone's network adapter properties
-  8. Under Networking, scroll to "Internet Protocol Version 4 (TCP/IPv4)" and select it. Enter its properties
+  1. Under Networking, scroll to "Internet Protocol Version 4 (TCP/IPv4)" and select it. Enter its properties
          1. Select "Use the following IP address".  Changer the IP address to `192.168.7.1`
                 2. Select "Use the following DNS server addresses".  Change the Preferred DNS to `1.1.1.1`
 9. SSH into the BeagleBone using your SSH client of choice
-  10. IP should be `192.168.7.1`, user is default to `debian` and password should be `temppwd`.  If `192.168.7.1` doesn't work, try `192.168.6.1`.  If that doesn't work ask for help.
+  1. IP should be `192.168.7.1`, user is default to `debian` and password should be `temppwd`.  If `192.168.7.1` doesn't work, try `192.168.6.1`.  If that doesn't work ask for help.
 11. On the BeagleBone, type
-  12. `$ sudo ifconfig usb0 192.168.7.2`
-  13. `$ sudo route add default gw 192.168.7.1`
+  1. `$ sudo ifconfig usb0 192.168.7.2`
+  2. `$ sudo route add default gw 192.168.7.1`
 14. On the BeagleBone try `$ ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
 15. Now add the DNS server to the BeagleBone
-  16. `$ sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
+  1. `$ sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
 17. On the BeagleBone try `$ ping google.com`.  If this doesn't work, return to step 1, or ask for help.
 
 ## Connecting a BeagleBone to the internet on Linux
