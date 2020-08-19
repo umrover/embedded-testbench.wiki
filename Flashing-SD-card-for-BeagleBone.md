@@ -45,15 +45,11 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
    1. The USR0 LED is called the "heartbeat LED", so look for this LED to be beating at a steady pace to know when the BeagleBone is fully booted up
 
-6. Now setup the BeagleBone to connect to the internet (note - we currently don't know a way of connecting the BeagleBone to the internet over USB on macOS)
-
-   1. [BeagleBone internet tutorial](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
-
-7. Ensure you are connected to the BeagleBone using your SSH client of choice
+6. Ensure you are connected to the BeagleBone using your SSH client of choice
 
    1. IP should be `192.168.7.1`, user should be `debian`, and password should be `temppwd`
 
-8. On the BeagleBone Enable UARTS
+7. On the BeagleBone Enable UARTS
 
    1. `$ ls /dev/tty0*`
       1. If more than 1 UARTs are listed, UARTs are already enabled, go to step 9 of main guide, else follow the rest of this subsection
@@ -75,6 +71,10 @@ This guide will take you through the steps required to flash the Debian OS onto 
       1. `$ sudo mv /boot/uEnv.txt.backup /boot/uEnv.txt`
       2. Attempt steps 2 and 3 of this subsection again
       3. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
+
+8. Now setup the BeagleBone to connect to the internet (note - we currently don't know a way of connecting the BeagleBone to the internet over USB on macOS)
+
+   1. [BeagleBone internet tutorial](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
 
 9. Ensure you are connect to the BeagleBone and that it is connected to the internet
 
