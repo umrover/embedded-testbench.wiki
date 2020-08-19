@@ -55,7 +55,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 8. On the BeagleBone Enable UARTS
 
-   1. `ls /dev/tty0*`
+   1. `$ ls /dev/tty0*`
       1. If more than 1 UARTs are listed, UARTs are already enabled, go to step 9 of main guide, else follow the rest of this subsection
    2. Open `/boot/uEnv.txt` in your editor of choice
       1. Check for `enable_uboot_cape_universal=1`
@@ -68,11 +68,11 @@ This guide will take you through the steps required to flash the Debian OS onto 
          1. `cape_enable=capemgr.enable_partno=BB-UART1,BB-UART2,BB-UART4,BB-UART5`
          2. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
    4. If UARTs are still not enabled, Connect the BeagleBone to the internet
-      1. `sudo apt update`
-      2. `sudo apt dist-upgrade`
+      1. `$ sudo apt update`
+      2. `$ sudo apt dist-upgrade`
       3. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
    5. Recover uEnv.txt
-      1. `sudo mv /boot/uEnv.txt.backup /boot/uEnv.txt`
+      1. `$ sudo mv /boot/uEnv.txt.backup /boot/uEnv.txt`
       2. Attempt steps 2 and 3 of this subsection again
       3. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
 
@@ -80,18 +80,18 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 10. On the BeagleBone, install basic software
 
-    1. `sudo apt update`
-    2. `sudo apt install python3 python3-pip picocom git cmake python3-venv -y`
-    3. `sudo apt get upgrade`
+    1. `$ sudo apt update`
+    2. `$ sudo apt install python3 python3-pip picocom git cmake python3-venv -y`
+    3. `$ sudo apt get upgrade`
 
 11. Clone `mrover-workspace` onto the BeagleBone in the home directory
 
-    1. `cd`
-    2. `git clone https://github.com/umrover/mrover-workspace.git`
+    1. `$ cd`
+    2. `$ git clone https://github.com/umrover/mrover-workspace.git`
 
 12. One the BeagleBone, to resize the microSD partition:
 
-    1. `sudo fdisk /dev/mmcblk0`
+    1. `$ sudo fdisk /dev/mmcblk0`
     2. enter `p` to print
        1. Remember the number under start sector
     3. enter `d` to delete
@@ -101,12 +101,11 @@ This guide will take you through the steps required to flash the Debian OS onto 
     7. enter `N` if it asks to remove an `ext4` signature
     8. enter `w` to write changes
     9. reboot the BeagleBone
-    10. `sudo resize2fs /dev/mmblk0p1`
+    10. `$ sudo resize2fs /dev/mmblk0p1`
 
 13. On the BeagleBone, bootstrap Jarvis
 
-    1. `cd`
-    2. `cd mrover-workspace`
-    3. `./jarvis`
+    1. `$ cd ~/mrover-workspace`
+    2. `$ ./jarvis`
 
 14. Congrats! The BeagleBone should be all setup and ready to go
