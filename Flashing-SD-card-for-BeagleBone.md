@@ -110,5 +110,3 @@ This guide will take you through the steps required to flash the Debian OS onto 
     3. `./jarvis`
 
 14. Congrats! The BeagleBone should be all setup and ready to go
-
-    1. Whenever you want to connect the BeagleBone to the internet for whatever reason, you must go through all the same steps as before, so those sections are linked to in the table of contents of this article for easy access!
