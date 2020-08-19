@@ -14,40 +14,40 @@
 9. SSH into the BeagleBone using your SSH client of choice
   10. IP should be `192.168.7.1`, user is default to `debian` and password should be `temppwd`
 11. On the BeagleBone, type
-  12. `sudo ifconfig usb0 192.168.7.2`
-  13. `sudo route add default gw 192.168.7.1`
-14. On the BeagleBone try `ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
+  12. `$ sudo ifconfig usb0 192.168.7.2`
+  13. `$ sudo route add default gw 192.168.7.1`
+14. On the BeagleBone try `$ ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
 15. Now add the DNS server to the BeagleBone
-  16. `sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
-17. On the BeagleBone try `ping google.com`.  If this doesn't work, return to step 1, or ask for help.
+  16. `$ sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
+17. On the BeagleBone try `$ ping google.com`.  If this doesn't work, return to step 1, or ask for help.
 
 ## Connecting a BeagleBone to the internet on Linux
 
 1. Open terminal
-2. Type: `sudo su`
+2. Type: `$ sudo su`
    1. Be careful of this command in general, it will run everything you do as administrator, for this tutorial you won't be doing anything destructive so it shouldn't cause any issues, but in general try to avoid using this
-3. Type: `ifconfig` to list all current network devices, look for your current active internet connection's name
+3. Type: `$ ifconfig` to list all current network devices, look for your current active internet connection's name
    1. The WiFi connection's name will typically start with `wl`.
    2. The ethernet connection's name will typically start with `en` or `eth`.
    3. A loopback connection's name will start with lo. This is not the connection you want
    4. The current active connection should have an IP address assigned.
    5. The current active connection's IP address should not start with `127.0.0`
 
-4. Enter `internet=[active internet connection name]` (note - no spaces)
+4. Enter `$ internet=[active internet connection name]` (note - no spaces)
 5. Power on the BeagleBone and connect it to your computer
-6. On your computer, type `ifconfig` again, you will see two more network interfaces.
+6. On your computer, type `$ ifconfig` again, you will see two more network interfaces.
    1. Look for the BeagleBone's connection in the list, it will probably have an IP of `192.168.7.1`
    2. Highlight and right click copy the name of the interface
-7. Enter `bbbnet=[rightclick to paste the name of interface]` (note - no spaces)
+7. Enter `$ bbbnet=[rightclick to paste the name of interface]` (note - no spaces)
 8. Copy and paste the following command, it assumes you are still in `sudo su`
-   1. `ifconfig $bbbnet 192.168.7.1 && iptables --table nat --append POSTROUTING --out-interface $internet -j MASQUERADE && iptables --append FORWARD --in-interface $bbbnet -j ACCEPT && echo 1 > /proc/sys/net/ipv4/ip_forward && exit`
+   1. `$ ifconfig $bbbnet 192.168.7.1 && iptables --table nat --append POSTROUTING --out-interface $internet -j MASQUERADE && iptables --append FORWARD --in-interface $bbbnet -j ACCEPT && echo 1 > /proc/sys/net/ipv4/ip_forward && exit`
 9. If anything up to this point has failed, reboot your computer and try again from step 1
-10. SSH into the BeagleBone in a new terminal using `ssh debian@192.168.7.1` with a password of `temppwd`
-    1. If `192.168.7.1` doesn't work you can try `192.168.7.2` if that doesn't work check `ifconfig` for the IP, or ask for help
+10. SSH into the BeagleBone in a new terminal using `$ ssh debian@192.168.7.1` with a password of `temppwd`
+    1. If `192.168.7.1` doesn't work you can try `192.168.6.1` if that doesn't work check `$ ifconfig` for the IP, or ask for help
 11. On the BeagleBone, enter
-    1. `sudo ifconfig usb0 192.168.7.2`
-    2. `sudo route add default gw 192.168.7.1`
-12. On the BeagleBone try `ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
+    1. `$ sudo ifconfig usb0 192.168.7.2`
+    2. `$ sudo route add default gw 192.168.7.1`
+12. On the BeagleBone try `$ ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
 13. Now add the DNS server to the BeagleBone
-    1. `sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
-14. On the BeagleBone try `ping google.com`.  If this doesn't work, return to step 1, or ask for help.
+    1. `$ sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
+14. On the BeagleBone try `$ ping google.com`.  If this doesn't work, return to step 1, or ask for help.
