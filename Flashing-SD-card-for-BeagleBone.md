@@ -63,7 +63,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
       1. Add the line
          1. `cape_enable=capemgr.enable_partno=BB-UART1,BB-UART2,BB-UART4,BB-UART5`
          2. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
-   4. If UARTs are still not enabled, Connect the BeagleBone to the internet
+   4. If UARTs are still not enabled, [Connect the BeagleBone to the internet](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
       1. `$ sudo apt update`
       2. `$ sudo apt dist-upgrade`
       3. Reboot BeagleBone and check if UARTs are enabled (rebooting the BeagleBone will mean you have to redo any Internet connection steps done on the BeagleBone)
