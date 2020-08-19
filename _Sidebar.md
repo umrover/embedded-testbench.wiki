@@ -1,0 +1,16 @@
+#### Getting Started
+[Embedded Overview]  
+
+[Development Environment Set Up and Usage](Development-Environment-Set-Up-and-Usage)  
+
+#### Beaglebones
+[Flashing the SD Card](Flashing-SD-card-for-BeagleBone)
+
+[Connecting to the Internet](Connecting-a-BeagleBone-to-the-internet)
+
+[Beginner Tutorial](Accelerometer-on-Beaglebone-Black-Tutorial)  
+
+
+#### Nucleos
+[Quick Start Guide](Nucleo-Quick-Start) 
+
