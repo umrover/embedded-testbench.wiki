@@ -34,7 +34,7 @@ Pin 8: The VIN (voltage in) cable is your positive power terminal. \
 Pin 19: The SDA (serial data) cable is your data communication cable. \
 Pin 20: The SCL (serial clock) cable is your clock cable. \
 Refer to the following wiring diagram: \
-![picture](https://github.com/umrover/embedded-testbench/tree/accel_on_beaglebone/training/accel_on_beaglebone/pics/Beaglebone_black_pinout.PNG)
+![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/Beaglebone_black_pinout.PNG)
 
 
 ### Starter code
