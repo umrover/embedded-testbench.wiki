@@ -7,8 +7,6 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 1. [Required Materials](#required-materials)
 2. [Walkthrough](#walkthrough)
-3. [Connecting a BeagleBone to the Internet on Windows](#connecting-a-beaglebone-to-the-internet-on-windows)
-4. [Connecting a BeagleBone to the Internet on Linux](#connecting-a-beaglebone-to-the-internet-on-linux)
 
 ### Required Materials
 
@@ -49,8 +47,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 6. Now setup the BeagleBone to connect to the internet (note - we currently don't know a way of connecting the BeagleBone to the internet over USB on macOS)
 
-   - [Using Windows](#connecting-a-beaglebone-to-the-internet-on-windows)
-   - [Using Linux](#connecting-a-beaglebone-to-the-internet-on-linux)
+   - [BeagleBone internet tutorial](https://github.com/umrover/embedded-testbench/wiki/Connecting-a-BeagleBone-to-the-internet)
 
 7. Ensure you are connected to the BeagleBone using your SSH client of choice
 
