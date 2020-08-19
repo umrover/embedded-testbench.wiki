@@ -12,7 +12,7 @@
          1. Select "Use the following IP address".  Changer the IP address to `192.168.7.1`
                 2. Select "Use the following DNS server addresses".  Change the Preferred DNS to `1.1.1.1`
 9. SSH into the BeagleBone using your SSH client of choice
-  10. IP should be `192.168.7.1`, user is default to `debian` and password should be `temppwd`
+  10. IP should be `192.168.7.1`, user is default to `debian` and password should be `temppwd`.  If `192.168.7.1` doesn't work, try `192.168.6.1`.  If that doesn't work ask for help.
 11. On the BeagleBone, type
   12. `$ sudo ifconfig usb0 192.168.7.2`
   13. `$ sudo route add default gw 192.168.7.1`
