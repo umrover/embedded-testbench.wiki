@@ -12,8 +12,7 @@ The purpose of this tutorial is to guide you through being able to get readings 
 
 ### Software
 Any IDE or code editor, we recommend using [visual studio code](https://code.visualstudio.com/)\
-Language: \
-Python \
+Language: Python
 [Helpful Documentation](https://www.w3schools.com/python/python_intro.asp)
 
 ### Data Sheets and Pinouts
