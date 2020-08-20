@@ -1,5 +1,7 @@
 #### Getting Started
-[Embedded Overview](Home)  
+[Home](Home)
+
+[Embedded Overview]  
 
 [Development Environment Set Up and Usage](Development-Environment-Set-Up-and-Usage)  
 
