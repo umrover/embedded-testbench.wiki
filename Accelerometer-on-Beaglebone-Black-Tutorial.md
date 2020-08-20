@@ -3,11 +3,13 @@ The purpose of this tutorial is to guide you through being able to get readings 
 
 ### Hardware
 * Beaglebone black/green \
+![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/Beaglebone_black.PNG)\
 * ADXL343 accelerometer \
+![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/adxl343.PNG)\
 * At least 4 solid core male-female wires \
 * 1 USB A to mini B cable
-![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/Beaglebone_black.PNG)
-![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/adxl343.PNG)
+
+
 ### Software
 Any IDE or code editor, we recommend using [visual studio code](https://code.visualstudio.com/)\
 Language: \
