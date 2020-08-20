@@ -4,6 +4,8 @@
 [Development Environment Set Up and Usage](Development-Environment-Set-Up-and-Usage)  
 
 #### Beaglebones
+[Intro and FAQ](Beaglebone-Intro-&-FAQ)
+
 [Flashing the SD Card](Flashing-SD-card-for-BeagleBone)
 
 [Connecting to the Internet](Connecting-a-BeagleBone-to-the-internet)
