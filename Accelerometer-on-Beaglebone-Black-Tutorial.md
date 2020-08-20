@@ -61,10 +61,10 @@ The Most Significant Bit and Least Significant Bit are a way for the data to be 
 #### How interface with the register?
 For reading data from registers we will be using the [python smbus module](http://wiki.erazor-zone.de/wiki:linux:python:smbus:doc). Specifically we will be using the\
 ```read_byte_data(addr, cmd)``` function inside of your
-```read_data(num)``` function. To write to a register, we will be using the\ 
+```read_data(num)``` function.\ To write to a register, we will be using the\ 
 ```write_byte_data(device i2c address, register, cmd)``` function.\
 This will be used to get the accelerometer out of sleep mode.\
-Example of writing to an address in order to turn off sleep mode.
+Example of writing to an address in order to turn off sleep mode.\
 ```bus.write_byte_data(0x53, 0x2D, 0x08)```\
 How do you know what hexadecimal command to send? Let’s take a look at the datasheet.
 ![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/axdl343_register_0x2D.PNG)
