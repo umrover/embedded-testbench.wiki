@@ -71,7 +71,7 @@ Example of writing to an address in order to turn off sleep mode.\
 ```bus.write_byte_data(0x53, 0x2D, 0x08)```\
 How do you know what hexadecimal command to send? Let’s take a look at the datasheet.
 ![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/axdl343_register_0x2D.PNG)
-![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/adxl343_measurment_bit.PNG)
+![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/adxl343_measurment_bit.PNG)\
 Looking up the Power controls on the datasheet leads us to this, register 0x2D. According to the  Measure Bit description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. But we can’t just send one bit, we need to send a full string of bits. Focusing just on the one setting we want to change, let’s send 0’s to everything but the measure bit. Our command string of bits would look like this.
 ```00001000```\
 Converting to hexadecimal, that would be
