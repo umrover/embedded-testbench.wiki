@@ -42,12 +42,14 @@
 8. Copy and paste the following command, it assumes you are still in `sudo su`
    1. `$ ifconfig $bbbnet 192.168.7.1 && iptables --table nat --append POSTROUTING --out-interface $internet -j MASQUERADE && iptables --append FORWARD --in-interface $bbbnet -j ACCEPT && echo 1 > /proc/sys/net/ipv4/ip_forward && exit`
 9. If anything up to this point has failed, reboot your computer and try again from step 1
-10. SSH into the BeagleBone in a new terminal using `$ ssh debian@192.168.7.1` with a password of `temppwd`
+10. SSH into the BeagleBone in a new terminal using `$ ssh debian@192.168.7.2` with a password of `temppwd`
     1. If `192.168.7.1` doesn't work you can try `192.168.6.1` if that doesn't work check `$ ifconfig` for the IP, or ask for help
 11. On the BeagleBone, enter
     1. `$ sudo ifconfig usb0 192.168.7.2`
     2. `$ sudo route add default gw 192.168.7.1`
 12. On the BeagleBone try `$ ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
 13. Now add the DNS server to the BeagleBone
-    1. `$ sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf`
+    1. `$ sudo vi /etc/resolv.conf' 
+    2. type "nameserver 1.1.1.1" 
+    3. :wq
 14. On the BeagleBone try `$ ping google.com`.  If this doesn't work, return to step 1, or ask for help.
