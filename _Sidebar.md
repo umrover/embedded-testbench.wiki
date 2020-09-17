@@ -6,7 +6,7 @@
 [Development Environment Set Up and Usage](Development-Environment-Set-Up-and-Usage)  
 
 #### Arduinos
-[Intro and FAQ]
+[Intro and FAQ](Arduino-Intro-and-FAQ)
 
 [Beginner Tutorial]
 
