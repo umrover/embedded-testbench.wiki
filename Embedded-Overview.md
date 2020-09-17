@@ -20,7 +20,7 @@ The way different communication protocols work
 
 ### Contacts 
 Carmen Giger (<cgiger@umich.edu>) \
-_ESW Lead_ 
+_Embedded Software lead_ 
 
 Raymond Liu (<raytitan@umich.edu>) \
-_Software branch lead & past ESW lead_ 
+_Software lead & former Embedded Software lead_ 
