@@ -23,4 +23,4 @@ Carmen Giger (<cgiger@umich.edu>) \
 _Embedded Software lead_ 
 
 Raymond Liu (<raytitan@umich.edu>) \
-_Software lead & former Embedded Software lead_ 
+_Software Branch lead & former Embedded Software lead_ 
