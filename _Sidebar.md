@@ -8,7 +8,7 @@
 #### Arduinos
 [Intro and FAQ](Arduino-Intro-and-FAQ)
 
-[Beginner Tutorial](Beginner-Tutorial)
+[Beginner Tutorial](Arduino-Beginner-Tutorial)
 
 #### Beaglebones
 [Intro and FAQ](Beaglebone-Intro-&-FAQ)
