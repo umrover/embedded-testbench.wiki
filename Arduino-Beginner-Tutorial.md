@@ -42,7 +42,8 @@ Create your own branch of the repo \
 Open up the arduino_tutorial folder in the embedded-testbench folder on your desktop. \
 Click on the accel.ino skeleton file, and now you're ready to start coding. \
 The rest of the instructions will be found in the starter accel.ino file. \
-I recommend looking at the [example files](https://github.com/adafruit/Adafruit_ADXL343/tree/master/examples) found the in ADXL343 library as a reference (especially the sensortest one). Also be sure to checkout the [.h](https://github.com/adafruit/Adafruit_ADXL343/blob/master/Adafruit_ADXL343.h) and [.cpp](https://github.com/adafruit/Adafruit_ADXL343/blob/master/Adafruit_ADXL343.cpp) files in the library. 
+I recommend looking at the [example files](https://github.com/adafruit/Adafruit_ADXL343/tree/master/examples) found the in ADXL343 library as a reference (especially the sensortest one). Also be sure to checkout the [.h](https://github.com/adafruit/Adafruit_ADXL343/blob/master/Adafruit_ADXL343.h) and [.cpp](https://github.com/adafruit/Adafruit_ADXL343/blob/master/Adafruit_ADXL343.cpp) files in the library. \
+You can verify code syntax by pressing the check mark button in the upper lefthand corner of the IDE to compile your code. 
 
 ### Upon Completion 
 Contact Carmen upon completion. We will either try to get the relevant hardware out to you for testing, or run/debug your code with you on our hardware over google hangouts. 
