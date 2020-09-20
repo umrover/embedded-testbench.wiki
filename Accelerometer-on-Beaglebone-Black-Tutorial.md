@@ -44,8 +44,8 @@ Refer to the following wiring diagram: \
 ### Starter code
 To get the started code, open up a new terminal window, clone the embedded test bench repository, and make a branch called beaglebone/<name>\
 ```$ git clone https://github.com/umrover/embedded-testbench/```\
-```$ git checkout -b beaglebone/<name>```\
-Open up the accel.py file in the repository from the accelerometer on beaglebone tutorial in vscode or an IDE of your choice.
+```$ git checkout -b <name>_beaglebone```\
+Open up the accel.py file in the repository found in the beaglebone_tutorial folder in vscode or an IDE of your choice.
 
 
 #### What is a register?
