@@ -19,7 +19,7 @@
 
 [Beginner Tutorial](Accelerometer-on-Beaglebone-Black-Tutorial)  
 
-[Using LCM](LCM)
+[Using LCM](LCM-Usage)
 
 
 #### Nucleos
