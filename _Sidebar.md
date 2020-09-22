@@ -19,6 +19,8 @@
 
 [Beginner Tutorial](Accelerometer-on-Beaglebone-Black-Tutorial)  
 
+[Using LCM](LCM)
+
 
 #### Nucleos
 [Quick Start Guide](Nucleo-Quick-Start) 
