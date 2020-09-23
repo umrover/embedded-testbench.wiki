@@ -37,7 +37,7 @@ As you can see in the diagram, there are four connections between the arduino an
 #### Configuring the IDE 
 - Once you have connected the arduino to your computer, make sure you set the correct board by going to tools -> board, and then selecting “Arduino Uno”
 - Go to tools -> port and make sure COMX is selected, where X is an integer
-- You will also need to add the accelerometer library. The source code for it can be found [here](https://github.com/adafruit/Adafruit_ADXL343) on github. You can download the ZIP and add the library this way or add it through the Library Manager in the IDE. Go to sketch -> include libraries -> manage libraries and type ADLX343 into the search bar. Click install on the library that shows up. 
+- You will also need to add the accelerometer library. The source code for it can be found [here](https://github.com/adafruit/Adafruit_ADXL343) on github. You can download the ZIP and add the library this way or add it through the Library Manager in the IDE. Go to sketch -> include libraries -> manage libraries and type ADXL343 into the search bar. Click install on the library that shows up. 
 
 ### Coding
 Create a local copy of the embedded-testbench repo on your machine's desktop. \
