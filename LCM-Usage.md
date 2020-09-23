@@ -58,7 +58,7 @@ if __name__ == "__main__":
 ```
 #### Subscribing to Channels 
 In the file receiving LCM messages, you will have to subscribe to the channel you are getting data from. \
-In your __main__.py file you will have some form of this in your code. \
+In your `__main__.py` file you will have some form of this in your code. \
 ```python
 import lcm  # import lcm library
 from rover_msgs import AccelData
