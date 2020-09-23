@@ -148,6 +148,16 @@ Open another terminal and navigate to the mrover-workspace and run lcm send. \
 
 Now in the lcm_echo terminal, the x, y, z data for the front_left accelerometer sensor will be displayed. 
 
+### Project.ini
+Each package should additionally have a `project.ini` file in the same level as the src folder. \
+Since most of our packages are in python, on ESW  `project.ini` files will mostly be formatted like this: 
+```
+[build]
+lang=python
+executable=True
+deps=rover_msgs
+```
+
 ### Issues 
 
 #### LCM echo is displaying when the publisher/subscriber programs are run on the same host, but not on two different hosts (the beaglebone and a laptop)
