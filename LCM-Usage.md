@@ -12,12 +12,12 @@ The steps shown here are fairly brief and don't go beyond what we use LCM for on
 
 #### Define a Message 
 Message definitions are language independent, and thus can be used by rover applications of any language. \
-The syntax for type definition is similar to C.
+The syntax for type definition is similar to C.\
 Create a file called \<message>.lcm in the rover_msgs folder in the mrover-workspace. If the message is a \
 command, its name should have the suffix Cmd. If it contains data, it should have the suffix Data. \
 For example, `AccelData.lcm`. 
 
-Here is an example of a struct that will send data from the Accelerometer sensors \
+Here is an example of a struct that will send data from the Accelerometer sensors 
 ```// AccelData.lcm 
 package rover_msgs; 
 
@@ -58,7 +58,7 @@ if __name__ == "__main__":
 ```
 #### Subscribing to Channels 
 In the file receiving LCM messages, you will have to subscribe to the channel you are getting data from. \
-In your `__main__.py` file you will have some form of this in your code. \
+In your `__main__.py` file you will have some form of this in your code. 
 ```python
 import lcm  # import lcm library
 from rover_msgs import AccelData
@@ -103,7 +103,7 @@ struct AccelCmd {
 ```
 
 In our previous accelerometer publishing file, we will also have to subscribe to the `"/accel_cmd"` channel\
-so we know when what sensor to display data from. \
+so we know when what sensor to display data from. 
 
 ```python
 import lcm  # import lcm library
