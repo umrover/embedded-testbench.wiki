@@ -1,5 +1,6 @@
 ## README Guide 
-All of our code should have a README.md file associated with it. The README should have all the required sections listed in this guide \
+All of our code should have a README.md file associated with it. The README should have all the \
+required sections listed in this guide 
 in the order and formats shown here. 
 
 ### Title 
