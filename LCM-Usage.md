@@ -175,8 +175,10 @@ Copy and paste the variable name and type \
 This likely means you are not in the mrover-workspace directory, so navigate to there, or that you need to build them. \
 Run `./jarvis build lcm_tools/echo` and `./jarvis build lcm_tools/send`
 
-
-
+### Other Resources 
+Here are some other linked unofficial guides and examples used for LCM. \
+[Science guide](https://docs.google.com/document/d/1ivnhQqSQXut8UJ0cU4bVJuEN9WSb9p8mniyTjxSlqpQ/edit) \
+[Odrive documentation example](https://docs.google.com/document/d/1a7qlSvtiHK-euAegRPy_rHZozFa3u-m-B7VBmdGRc1E/edit)
 
 
 
