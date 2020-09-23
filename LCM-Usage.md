@@ -75,8 +75,9 @@ def main():
     while(1):
         # the code hangs on this function until data is sent to the "/accel_data" channel
         lcm_.handle()
-    if __name__ == "__main__":
-        main()
+
+if __name__ == "__main__":
+    main()
 ```
 
 #### Testing subscribing/publishing
