@@ -49,7 +49,9 @@
     2. `$ sudo route add default gw 192.168.7.1`
 12. On the BeagleBone try `$ ping 1.1.1.1`.  If this doesn't work, return to step 1, or ask for help.
 13. Now add the DNS server to the BeagleBone
-    1. `$ sudo vi /etc/resolv.conf' 
-    2. type "nameserver 1.1.1.1" 
-    3. :wq
+    1. `$ sudo vi /etc/resolv.conf`
+    2. press i to get into insert mode
+    3. type `nameserver 1.1.1.1`
+    4. press ESC
+    5. `:wq`
 14. On the BeagleBone try `$ ping google.com`.  If this doesn't work, return to step 1, or ask for help.
