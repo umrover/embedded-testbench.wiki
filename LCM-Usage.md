@@ -27,7 +27,7 @@ struct AccelData {
     int8_t z; 
 } 
 ```
-Data can be send a received from it via the `"/accel_data"` channel
+Data can be send and received from it via the `"/accel_data"` channel
 
 #### Publishing Data 
 In your `__main__.py` file, you will publish to this channel. \
