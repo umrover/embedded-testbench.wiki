@@ -160,6 +160,10 @@ Copy and paste the variable name and type \
 `sudo ifconfig $bbbnet multicast` \
 `sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev $bbbnet` 
 
+#### LCM send or echo doesn't exist 
+This likely means you are not in the mrover-workspace directory, so navigate to there, or that you need to build them. \
+Run `./jarvis build lcm_tools/echo` and `./jarvis build lcm_tools/send`
+
 
 
 
