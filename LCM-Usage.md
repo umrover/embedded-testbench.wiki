@@ -13,7 +13,7 @@ The steps shown here are fairly brief and don't go beyond what we use LCM for on
 #### Define a Message 
 Message definitions are language independent, and thus can be used by rover applications of any language. \
 The syntax for type definition is similar to C.
-Create a file called <message>.lcm in the rover_msgs folder in the mrover-workspace. If the message is a \
+Create a file called \<message>.lcm in the rover_msgs folder in the mrover-workspace. If the message is a \
 command, its name should have the suffix Cmd. If it contains data, it should have the suffix Data. \
 For example, `AccelData.lcm`. 
 
