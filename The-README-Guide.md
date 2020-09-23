@@ -1,8 +1,11 @@
 ## README Guide 
+All of our code should have a README.md file associated with it. The README should have all the required sections listed in this guide \
+in the order and formats shown here. 
 
 ### Title 
 Should specify what sensor the program is written for \
-Ex:  `Code for the AS7265x Spectral Triad Sensor`
+Ex:\
+_Code for the AS7265x Spectral Triad Sensor_
 
 
 ### About
@@ -12,10 +15,10 @@ This section should include a high level functional description of the software.
 All the channels that the program is subscribed to and publishes to should be listed here along with a link to the rover common LCM struct \
 Ex: 
 
-**Drive Velocity [subscriber]**\
-Messages: [DriveVelCmd.lcm](https://github.com/raytitan/mrover-workspace/blob/master/rover_msgs/DriveVelCmd.lcm) “/drive_vel_cmd”\
-Publishers: onboard/teleop\
-Subscribers: onboard/odrive 
+_**Drive Velocity [subscriber]**_\
+_Messages: [DriveVelCmd.lcm](https://github.com/raytitan/mrover-workspace/blob/master/rover_msgs/DriveVelCmd.lcm) “/drive_vel_cmd”_\
+_Publishers: onboard/teleop_\
+_Subscribers: onboard/odrive_
 
 
 #### Watchdog Timeout Period (optional)
@@ -66,11 +69,12 @@ Anything else relevant that does not constitute its own section. For example the
 with, or a link to the sensor data sheet. 
 
 
-#### Other Sections (optional)
+### Other Sections (optional)
 This is a very basic list of what needs to go into a README. Obviously projects might have other more specific things that \
 should be included in their READMEs, so feel free to add other sections as needed. The odrive_bridge README, for example, \
 has a separate How To Set Up An Odrive section because this process is quite long and unique. 
 
+---
 ### Notes on Formatting the README
 Make sure that the README is ordered exactly as everything is in this guide (with the exception of any Other Sections, which can go \
 wherever they are deemed as relevant to be). The Title should be formatted in markdown like this: \
@@ -85,7 +89,11 @@ Etc for sub...subheaders
 
 ### Markdown FAQs 
 To make a new line in a README file use \
-To  input a line of code format the text like this ` code `
-To embed a link [text](url)
-To embed an image ![text](url) 
+To  input a line of code format the text like this \` code `\
+To embed a link \[text](url)\
+To embed an image \!\[text](url) \
 For all other markdown questions you may have check out [these](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) [pages](https://www.markdownguide.org/cheat-sheet/)!
+
+### Examples
+[Here](https://github.com/cgiger00/mrover-workspace/tree/spectral/beaglebone/spectral) is an example of the Spectral Sensor README to refer to! \
+Additionally [here](https://docs.google.com/document/d/1CndFkFKzuAWIOOT3G2XLyKU9Hilo3wKix163d6YZ9mE/edit) is the link to the google doc version of the README guide. 
