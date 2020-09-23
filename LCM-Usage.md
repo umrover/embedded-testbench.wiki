@@ -7,7 +7,7 @@ On the rover, it is used to facilitate communication between applications runnin
 by a shared Ethernet network.
 
 ### Usage 
-A more through guide can be found on the [mrover-workspace wiki](https://github.com/umrover/mrover-workspace/wiki/LCM). \
+A more thorough guide can be found on the [mrover-workspace wiki](https://github.com/umrover/mrover-workspace/wiki/LCM). \
 The steps shown here are fairly brief and don't go beyond what we use LCM for on embedded software. 
 
 #### Define a Message 
@@ -17,7 +17,7 @@ Create a file called \<message>.lcm in the rover_msgs folder in the mrover-works
 command, its name should have the suffix Cmd. If it contains data, it should have the suffix Data. \
 For example, `AccelData.lcm`. 
 
-Here is an example of a struct that will send data from the Accelerometer sensors 
+Here is an example of a struct that will contain data from the Accelerometer sensors 
 ```// AccelData.lcm 
 package rover_msgs; 
 
