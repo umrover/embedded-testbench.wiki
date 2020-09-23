@@ -72,7 +72,7 @@ with, or a link to the sensor data sheet.
 ### Other Sections (optional)
 This is a very basic list of what needs to go into a README. Obviously projects might have other more specific things that \
 should be included in their READMEs, so feel free to add other sections as needed. The odrive_bridge README, for example, \
-has a separate How To Set Up An Odrive section because this process is quite long and unique. 
+has a separate _How To Set Up An Odrive_ section because this process is quite long and unique. 
 
 ---
 ### Notes on Formatting the README
