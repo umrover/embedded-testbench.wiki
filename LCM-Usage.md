@@ -27,7 +27,7 @@ struct AccelData {
     int8_t z; 
 } 
 ```
-Data can be send and received from it via the `"/accel_data"` channel
+Data can be sent and received from it via the `"/accel_data"` channel
 
 #### Publishing Data 
 In your `__main__.py` file, you will publish to this channel. \
@@ -87,7 +87,7 @@ In this example, we will continue with the accelerometer sensor code. \
 In the mrover-workspace \
 `LCM_DEFAULT_URL="udpm://239.255.76.67:7667?ttl=255" ./jarvis exec beaglebone_accel`\
 In another terminal you will want to run lcm_echo, which will display data being published to the channel you specify \
-`LCM_DEFAULT_URL="udpm://239.255.76.67:7667?ttl=255" ./jarvis exec lcm_tools_echo RGBData "/accel_data" `
+`LCM_DEFAULT_URL="udpm://239.255.76.67:7667?ttl=255" ./jarvis exec lcm_tools_echo AccelData "/accel_data" `
 
 To demonstrate sending commands, we will modify the accelerometer code a little bit. \
 Since we have four accelerometer sensors, we also want to send a struct to choose which sensor we will read data from\
