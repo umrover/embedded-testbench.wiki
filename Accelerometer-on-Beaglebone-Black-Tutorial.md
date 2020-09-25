@@ -78,7 +78,6 @@ Looking up the Power controls on the datasheet leads us to this, register 0x2D. 
 Converting to hexadecimal, that would be
 ```0x08```
 
-For waking the device from sleep mode can use this process to figure out what bit code to send. \
 [Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good tutorial and converter if you need to learn or review hex to decimal to binary conversions.
 
 ### Compiling 
