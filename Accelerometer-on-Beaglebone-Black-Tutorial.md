@@ -42,9 +42,11 @@ Refer to the following wiring diagram: \
 ![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/axdl343_wiring.jpg)
 
 ### Starter code
-To get the started code, open up a new terminal window, clone the embedded test bench repository, and make a branch called beaglebone/<name>\
-```$ git clone https://github.com/umrover/embedded-testbench/```\
-```$ git checkout -b <name>_beaglebone```\
+To get the started code, open up a new terminal window, clone the embedded test bench repository, and make a beaglebone tutorial branch\
+```$ git clone https://github.com/umrover/embedded-testbench/``` (if not already cloned)\
+`$ cd embedded-testbench`\
+`$ git checkout tutorials`\
+```$ git checkout -b <name>-beaglebone-tutorial```\
 Open up the accel.py file in the repository found in the beaglebone_tutorial folder in vscode or an IDE of your choice.
 
 
@@ -66,16 +68,17 @@ For reading data from registers we will be using the [python smbus module](http:
 ```read_data(num)``` function.
 To write to a register, we will be using the 
 ```write_byte_data(device i2c address, register, cmd)``` function.\
-This will be used to get the accelerometer out of sleep mode.\
-Example of writing to an address in order to turn off sleep mode.\
-```bus.write_byte_data(0x53, 0x2D, 0x08)```\
+This will be used to get the accelerometer out of sleep mode.
+
 How do you know what hexadecimal command to send? Let’s take a look at the datasheet.
 ![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/axdl343_register_0x2D.PNG)
 ![picture](https://github.com/umrover/embedded-testbench/blob/accel_on_beaglebone/training/accel_on_beaglebone/pics/adxl343_measurment_bit.PNG)\
-Looking up the Power controls on the datasheet leads us to this, register 0x2D. According to the  Measure Bit description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. But we can’t just send one bit, we need to send a full string of bits. Focusing just on the one setting we want to change, let’s send 0’s to everything but the measure bit. Our command string of bits would look like this.
+Looking up the Power controls on the datasheet leads us to this, register 0x2D. According to the  Measure Bit description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. But we can’t just send one bit, we need to send 8 bites since write_byte_data writes 1 byte to the register. Focusing just on the one setting we want to change, let’s send 0’s to everything but the measure bit. Our command string of bits would look like this.
 ```00001000```\
 Converting to hexadecimal, that would be
-```0x08```\
+```0x08```
+
+For waking the device from sleep mode can use this process to figure out what bit code to send. \
 [Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good tutorial and converter if you need to learn or review hex to decimal to binary conversions.
 
 ### Testing
