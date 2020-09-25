@@ -81,6 +81,12 @@ Converting to hexadecimal, that would be
 For waking the device from sleep mode can use this process to figure out what bit code to send. \
 [Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good tutorial and converter if you need to learn or review hex to decimal to binary conversions.
 
+### Compiling 
+Before you test your code you will want to see that it can 'compile' (python is interpreted so it doesn't really compile). You do not necessarily need any hardware for\
+this. Assuming you have python3 installed on your device, in the terminal run\
+`$ python3 accel.py`\
+Don't move on to the next step unless the only errors showing up are IOErrors.
+
 ### Testing
 To test the code you’ve written, first you’ll need to log into the beaglebone. Turn on the beaglebone (by plugging in the power USB cable) and wait a minute for it to boot up. You will be logging in via a protocol called SSH. SSH stands for “secure shell” and it is basically a way for logging into the beaglebone securely. It uses a method called public-key cryptography to authenticate access to a computer from a remote user. [More on SSH](https://en.wikipedia.org/wiki/Secure_Shell).
 Logging in involves simply writing the command:\
