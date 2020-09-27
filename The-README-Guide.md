@@ -67,7 +67,7 @@ include detailed descriptions so that other developers can more easily understan
 
 ### Notes
 Anything else relevant that does not constitute its own section. For example the version of python this code has been tested \
-with, or a link to the sensor data sheet. 
+with, or a link to the sensor data sheet if it has one. 
 
 
 ### Other Sections (optional)
