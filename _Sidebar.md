@@ -5,6 +5,8 @@
 
 [Development Environment Set Up and Usage](Development-Environment-Set-Up-and-Usage)  
 
+[Development Process](Development-Process)
+
 #### Arduinos
 [Intro and FAQ](Arduino-Intro-and-FAQ)
 
