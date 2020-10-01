@@ -6,7 +6,7 @@ Given a new hardware device to create the interface for, begin by reading throug
 
 ### Coding 
 ####  Initial Outline
-Determine what the interfacing subteam wants from this hardware. For example, the ISH subteam wants temperature readings from the thermistor for each of the three sciences. Structure your code around this.
+Determine what the interfacing subteam wants from this hardware. For example, 'the ISH subteam wants temperature readings from the thermistor for each of the three sciences.' Structure your code around this.
 
 #### Writing The Program 
 The first step should be to get the program to run without error-ing out. This can be done without the hardware initially. At the point where you need the hardware to test further, continue debugging the code until you are able to get reasonable data/outcomes. 
