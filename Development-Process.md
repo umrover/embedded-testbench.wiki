@@ -18,7 +18,7 @@ Create a README.md following the README guide on the embedded-testbench wiki pag
 Contact the embedded software lead for a quick code review. Make sure that the code is readable and reasonably commented. 
 
 ### Data Analysis
-At this point create some sort of physical tests with the hardware and record the data you are receiving. If it's something that is harder to eyeball, like an accelerometer or a gyroscope, write the data to a text file and analyze it either in excel or matlab. If the results of the analysis don't make sense, go back to the datasheet and make sure the you have all the correct settings, and are reading/scaling data in the correct way. 
+Create some sort of physical tests with the hardware and record the data you are receiving. If it's something that is harder to eyeball, like an accelerometer or a gyroscope, write the data to a text file and analyze it either in excel or matlab. If the results of the analysis don't make sense, go back to the datasheet and make sure the you have all the correct settings, and are reading/scaling data in the correct way. 
 
 ### Jarvis 
 At this point, you are ready to build the code using the MRover build system - jarvis. Either on the hardware, or in your virtual machine, `./jarivs build` your program, and make the appropriate bug fixes until it is able to be built. If it is using python smbus, you will eventually get an IOError while building unless you have the hardware. \
@@ -26,7 +26,7 @@ Once the program builds and you have all the hardware, you are ready to `./jariv
 
 ### LCM Interface 
 #### Create the Interface
-At this point you should take a look at the LCM guide on the embedded-testbench wiki if you are not familiar with LCM or need a refresher. Additionally, you should take a look at the relevant LCM ICD for this project, and create a .lcm struct as specified by that.  Add the appropriate subscribe/publishing commands, and once again attempt to build and exec this program using jarvis. 
+Now you should take a look at the LCM guide on the embedded-testbench wiki if you are not familiar with LCM or need a refresher. Additionally, you should take a look at the relevant LCM ICD for this project, and create a .lcm struct as specified by that.  Add the appropriate subscribe/publishing commands, and once again attempt to build and exec this program using jarvis. 
 
 #### Testing The Interface
 Test that the LCM interface works, either by lcm_tools/echo-ing the channel that data is being published to and/or lcm_tools/sending commands to the subscriber channel and verifying that the hardware is responding appropriately.
