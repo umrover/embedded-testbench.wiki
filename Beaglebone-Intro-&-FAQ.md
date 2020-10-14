@@ -4,7 +4,8 @@
 [SSH into the Beaglebone (Any terminal)](#ssh-into-bb) \
 [Sending files to Beaglebone, on Linux Host](#files-to-bb) \
 [Receiving files from the Beaglebone, on Linux Host](#files-from-bb) \
-[Accessing the Beaglebone microSD card on Linux Host](#accessing-sd-card)
+[Accessing the Beaglebone microSD card on Linux Host](#accessing-sd-card) \
+[Using Remote SSH on the Beaglebone](Using-Remote-SSH-with-a-Beaglebone)
 
 ### Intro
 A beaglebone is a mini computer, similar to a raspberry pi. It contains a AM335x ARM® Cortex-A8. \
