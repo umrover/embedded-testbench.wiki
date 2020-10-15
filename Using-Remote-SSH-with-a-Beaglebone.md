@@ -31,7 +31,7 @@
 9. Click Open folder
 10. Click on `mrover-workspace` from the menu and then press the OK button
 11. After a few seconds all of the mrover files should appear on the left side of your window
-12. To open a terminal so you can navigate branches and run your code, press `Ctrl+Shift+\``
+12. To open a terminal so you can navigate branches and run your code, press ``Ctrl+Shift+` ``
 
 ### How to Install Remote-SSH
 
