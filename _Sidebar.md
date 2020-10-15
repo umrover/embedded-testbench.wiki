@@ -23,7 +23,7 @@
 
 [Using LCM](LCM-Usage)
 
-[Using Remote SSH](Using-Remote-SSH-with-a-Beaglebone)
+[Remote SSH](Using-Remote-SSH-with-a-Beaglebone)
 
 
 #### Nucleos
