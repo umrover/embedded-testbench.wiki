@@ -77,8 +77,8 @@ has a separate _How To Set Up An Odrive_ section because this process is quite l
 
 ---
 ### Notes on Formatting the README
-Make sure that the README is ordered exactly as everything is in this guide (with the exception of any Other Sections, which can go \
-wherever they are deemed as relevant to be). The Title should be formatted in markdown like this: \
+Make sure that the README is ordered exactly as everything is in this guide (with the exception of any Other Sections, \
+which can go wherever they are deemed as relevant to be). The Title should be formatted in markdown like this: \
 Title \
 \---\
 All headers (h3) should be formatted as \
@@ -89,7 +89,7 @@ Etc for sub...subheaders
 
 
 ### Markdown FAQs 
-To make a new line in a README file use \
+To make a new line in a README file use \\ \
 To  input a line of code format the text like this \` code `\
 To embed a link \[text](url)\
 To embed an image \!\[text](url) \
