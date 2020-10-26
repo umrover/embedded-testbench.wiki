@@ -111,7 +111,8 @@ Bit 2, the Sleep bit, puts the device into sleep mode if it is set to 1, so we w
 Bits 1 and 0, the Wakeup bits control the frequency of readings in sleep mode, which is off, so we can leave these as 00 \
 (since there are two of them).
 
-More in depth descriptions are in the datasheet. 
+More in depth descriptions are in the datasheet. \
+<img src="https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/register_write_example.jpeg" alt="Write" width="350"/>
 
 Overall, this gives us a bit string of `00001000` which is what we want to set the register to be. \
 For ease of readability we usually send this over as a base 16 hexidecimal value. Our bit string is currently in binary (base 2) \
@@ -120,8 +121,16 @@ converter for going from binary to hex. Go ahead and use that calculator to conv
 A thing to note about hex values is that they are all prefixed by `0x`.
 
 With these three pieces of information we can now enable the accelerometer. \
-Using write_byte_data you can do this in your code like so: \
+Using write_byte_data you can do this in your accelerometer code like so: \
 `bus.write_byte_data(<insert i2c address>, <insert register to write to>, <insert hex value to set register to>)`
+
+#### Further Instructions 
+What you need to do for this sensor is pretty similar to what you already have done in the arduino code: \
+initalize the sensor, and read x,y,z data from it. The starter code along with this tutorial has some hints om what to do. \
+Make sure you're taking a close look at the datasheet and all the registers to verify that you are turning the \
+accelerometer on with all the correct bits set in the relevant registers, having it read data correctly, \
+and for what values you need for unit conversions to m/s^2. \
+Feel free to reach out to the esw lead or other returning members for guidance!
 
 ### Compiling 
 Before you test your code you will want to see that it can 'compile' (python is interpreted so it doesn't really compile). \
