@@ -5,10 +5,10 @@ The purpose of this tutorial is to guide you through being able to get readings 
 #### Hardware
 - Arduino Uno 
 
-![picture](https://github.com/umrover/embedded-testbench/blob/arduino_tutorial/arduino_tutorial/arduino_images/arduino.png)
+![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/arduino_tutorial/arduino_images/arduino.png)
 - ADXL343 accelerometer 
 
-![picture](https://github.com/umrover/embedded-testbench/blob/arduino_tutorial/arduino_tutorial/arduino_images/ADXL343.png)
+![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/arduino_tutorial/arduino_images/ADXL343.png)
 - Usb cable A to B cable
 - Jumper wires
 
@@ -30,7 +30,7 @@ In this tutorial the Arduino will be the master device and the accelerometer wil
 
 ### Set up
 #### Wiring up the adxl343 sensor
-![picture](https://github.com/umrover/embedded-testbench/blob/arduino_tutorial/arduino_tutorial/arduino_images/wiring.png)
+![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/arduino_tutorial/arduino_images/wiring.png)
 
 As you can see in the diagram, there are four connections between the arduino and the adxl343 sensor: Ground, power, SDA, and SCL.
 
