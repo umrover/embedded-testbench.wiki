@@ -68,7 +68,7 @@ Splitting the data to be sent in two registers allows for higher precision data 
 
 #### How interface with the register?
 For reading data from registers we will be using the [python smbus module](http://wiki.erazor-zone.de/wiki:linux:python:smbus:doc). \
-Specifically we will be using the\ ```read_byte_data(addr, cmd)``` function inside of your ```read_data(num)``` function. \
+Specifically we will be using the ```read_byte_data(addr, cmd)``` function inside of your ```read_data(num)``` function. \
 To write to a register, we will be using the ```write_byte_data(device i2c address, cmd, data)``` function.
 
 Since this functions are part of a class, we create an SMBus object at the start of your code called `bus` \
@@ -79,30 +79,59 @@ The first step of this project is to write to the accelerometer's power&sleep re
 We must use the `bus.write_byte_data(addr, cmd, data)` function for this. \
 As implied by the parameters of the function, we must know three things: 
 - the i2c address of the accelerometer
-- the register we want to write to (or sometimes it is called the command) 
+- the hexidecimal value of the register we want to write to (or sometimes it is called the command) 
 - the hexidecimal value we want to set that register to be 
 
 The i2c address of the device can be found in the datasheet listed as 'i2c address'. Take a look at page 16 in the datasheet. \
 For our use case, the ALT ADDRESS pin is grounded. 
-How do you know what hexadecimal data to send? Let’s take a look at the datasheet. \
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/axdl343_register_0x2D.PNG)
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/adxl343_measurment_bit.PNG)\
-Looking up the Power controls on the datasheet leads us to this, register 0x2D. This is the register we must write to. According to the  Measure Bit description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. But we can’t just send one bit, we need to send 8 bites since write_byte_data writes 1 byte to the register. Focusing just on the one setting we want to change, let’s send 0’s to everything but the measure bit. Our command string of bits would look like this.
-```00001000```\
-Converting to hexadecimal, that would be
-```0x08```
 
-[Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good tutorial and converter if you need to learn or review hex to decimal to binary conversions.
+The register we want to write to is the power&sleep register. \
+Take a look at page 23 of the datasheet under 'POWER_CTL(Read/Write)' \
+Listed next to it is 0x2D, which is the hex value of the register we want to write to. 
+
+How do you know what hexadecimal data to set that register to be? You have to take a further look at the register. \
+![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/axdl343_register_0x2D.PNG) \
+This is a picture from the datasheet. It shows us that register 0x2D is an 8 bit register, and labels each bit. \
+Below this on page 26/27 of the datasheet is a description of each bit, and what setting it to be a 0 or 1 means.
+
+To summarize: \
+Bits 7 and 6 are automatically set to be zeros.
+
+Bit 5, the Link bit, has to do with interrupts, which we are not using so it can be set to 0. 
+
+Bit 4, the AUTO_SLEEP bit, automatically puts the device into sleep mode if it detects inactivity. It says\
+if the link bit is a zero this bit must also be set to 0. 
+
+Below is a description of bit 3, the Measure bit. \
+![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/adxl343_measurment_bit.PNG)\
+According to the description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. 
+
+Bit 2, the Sleep bit, puts the device into sleep mode if it is set to 1, so we want to set this to 0. 
+
+Bits 1 and 0, the Wakeup bits control the frequency of readings in sleep mode, which is off, so we can leave these as 00 \
+(since there are two of them).
+
+More in depth descriptions are in the datasheet. 
+
+Overall, this gives us a bit string of `00001000` which is what we want to set the register to be. \
+For ease of readability we usually send this over as a base 16 hexidecimal value. Our bit string is currently in binary (base 2) \
+so we need to convert it to base 16. [Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good online \
+converter for going from binary to hex. Go ahead and use that calculator to convert the binary string to hex.\
+A thing to note about hex values is that they are all prefixed by `0x`.
+
+With these three pieces of information we can now enable the accelerometer. \
+Using write_byte_data you can do this in your code like so: \
+`bus.write_byte_data(<insert i2c address>, <insert register to write to>, <insert hex value to set register to>)`
 
 ### Compiling 
-Before you test your code you will want to see that it can 'compile' (python is interpreted so it doesn't really compile). You do not necessarily need any hardware for\
-this. Assuming you have python3 installed on your device, in the terminal run\
+Before you test your code you will want to see that it can 'compile' (python is interpreted so it doesn't really compile). \
+You do not necessarily need any hardware for this. Assuming you have python3 installed on your device, in the terminal run\
 `$ python3 accel.py`\
-Don't move on to the next step unless the only errors showing up are IOErrors.
+Don't move on to the next step unless the only errors showing up are SMBus or IOErrors.
 
 ### Testing
 To test the code you’ve written, first you’ll need to log into the beaglebone. Turn on the beaglebone (by plugging in the power USB cable) and wait a minute for it to boot up. You will be logging in via a protocol called SSH. SSH stands for “secure shell” and it is basically a way for logging into the beaglebone securely. It uses a method called public-key cryptography to authenticate access to a computer from a remote user. [More on SSH](https://en.wikipedia.org/wiki/Secure_Shell).
-Logging in involves simply writing the command:\
+You log in using the following command:\
 ```$ ssh debian@192.168.7.2``` followed by\
 ```$ temppwd```\
 Debian is the “flavor” of linux running on the beaglebones while 192.168.7.2 is the dedicated address for ssh connections on the beaglebone.
@@ -110,15 +139,16 @@ Once you have logged into the beaglebone, you will want to get your code onto it
 Copying over a file involves the following command structure:
 ```scp [sender path] [receiver path]```\
 Example with accel.py being sent to the beaglebone. This will only work if you are currently in the same directory as accel.py and it will copy accel.py to the home directory of the beaglebone.
-```$ scp accel.py debian@192.168.7.2```\
-Make sure the path you give is one leading to the file you want to send or recieve. These paths can be relative or absolute.
+```$ scp accel.py debian@192.168.7.2:/home/debian```\
+Make sure the path you give is one leading to the file you want to send or receive. These paths can be relative or absolute.
 Once you have the file copied over onto the beaglebone, it is time to run it. Navigate to the directory you installed it in and run it using python3:
 You should see your acceleration values start to print from the console.
 
 ### Debugging
-Check your wiring, loose cables do not mix well with I2C.
-Check for typos in your code and commands.
+Check your wiring, loose cables do not mix well with I2C. \
+Check for typos in your code and commands. \
+Check the datasheet to make sure e v e r y t h i n g is set correctly. \
 If the beaglebone gets stuck in an infinite loop, ctrl-c or ctrl-d should be able to break it out of the loop.
 
 ### Congratulations!
-You have completed the Accelerometer on Beaglebone Tutorial! Hope you learned something and had fun. - Alan Tondryk
+You have completed the Accelerometer on Beaglebone Tutorial! Contact the esw lead for further instructions. 
