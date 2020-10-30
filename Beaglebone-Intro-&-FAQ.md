@@ -5,7 +5,8 @@
 [Sending files to Beaglebone, on Linux Host](#files-to-bb) \
 [Receiving files from the Beaglebone, on Linux Host](#files-from-bb) \
 [Accessing the Beaglebone microSD card on Linux Host](#accessing-sd-card) \
-[Using Remote SSH on the Beaglebone](Using-Remote-SSH-with-a-Beaglebone)
+[Using Remote SSH on the Beaglebone](Using-Remote-SSH-with-a-Beaglebone) \
+[Enabling UARTs](Enabling-UARTs)
 
 ### Intro
 A beaglebone is a mini computer, similar to a raspberry pi. It contains a AM335x ARM® Cortex-A8. \
@@ -76,3 +77,28 @@ Once finished, unmount the disk \
 Navigate to a directory outside of `/media` using the cd command. Make sure no programs are using files on the microSD card \
 `$ sudo umount /dev/mmcblk0p1` \
 The microSD card is now safe to remove
+
+# Enabling Uarts
+On the BBB, check if UARTs are enabled \
+`$ ls /dev/ttyO*` \
+If more than 1 UARTs are listed, UARTs are already enabled. If not, continue with this guide \
+On the BBB, open `/boot/uEnv.txt` in your editor of choice \
+Check for `enable_uboot_cape_universal=1` \
+If this line is commented out, uncomment it \
+reboot the BBB, and check if UARTs are enabled again. If not, continue with this guide \
+If this line does not exist, add it \
+reboot the BBB, and check if UARTs are enabled again. If not, continue with this guide \
+If UARTs are still not enabled (check again) - On the BBB, open `/boot/uEnv.txt` in your editor of choice \
+Add the line `cape_enable=capemgr.enable_partno=BB-UART1,BB-UART2,BB-UART4,BB-UART5` \
+reboot the BBB, and check if UARTs are enabled again. If not, continue with this guide \
+If UARTs are still not enabled (check again) - Connect the BBB to the internet through USB \
+On the BBB, update the linux kernel \
+`$ sudo apt-get update` \
+`$ sudo apt-get dist-upgrade` \
+reboot the BBB \
+Connect the BBB to the internet through USB \
+On the BBB,recover `uEnv.txt` \
+`$ sudo mv /boot/uEnv.txt.backup /boot/uEnv.txt` \
+attempt steps 2 and 3 again \
+reboot the BBB, and check if UARTs are enabled again.
+
