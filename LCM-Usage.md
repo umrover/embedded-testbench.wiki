@@ -164,7 +164,7 @@ deps=rover_msgs
 #### LCM echo is displaying when the publisher/subscriber programs are run on the same host, but not on two different hosts (the beaglebone and a laptop)
 Make sure both hosts are connected to the same wifi network and the the firewall is off on the laptop. \
 This issue has to do with how the messages are being routed. \
-`sudo su` on the host \
+`sudo su` on the host and then `ifconfig` \
 Find the variable associated with the ip address of the beaglebone `192.168.7.2` \
 Copy and paste the variable name and type \
 `bbbnet=<variable>` \
