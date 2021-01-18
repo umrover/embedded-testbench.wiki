@@ -38,7 +38,7 @@ Once you are finished making changes to your code, commit and push them to githu
 #### Tutorials 
 Make your tutorial implementation branch an offshoot of the tutorial branch \
 `$ git checkout tutorials` \
-`$ git checkout -b <name>-<board>-tutorial`
+`$ git checkout -b <name>-tutorials`
 
 #### Adding To The Wiki 
 In order to add to the embedded-testbench wiki, you must have write access to the repo (contact the ESW subteam lead if you don't) 
