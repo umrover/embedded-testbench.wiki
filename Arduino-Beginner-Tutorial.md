@@ -44,7 +44,7 @@ Create a local copy of the embedded-testbench repo on your machine's desktop. \
 `$ cd ~/Desktop` \
 `$ git clone https://github.com/umrover/embedded-testbench.git` \
 Create your own branch of the repo \
-`$ git checkout -b <branch name>` where < branch name > is yourname_arduino \
+`$ git checkout -b <branch name>` where <branch name> is <your name>-tutorials \
 Open up the arduino_tutorial folder in the embedded-testbench folder on your desktop. \
 Click on the accel.ino skeleton file, and now you're ready to start coding. \
 The rest of the instructions will be found in the starter accel.ino file. \
