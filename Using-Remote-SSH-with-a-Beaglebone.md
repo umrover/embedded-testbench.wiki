@@ -10,7 +10,7 @@
 ### How to First Time
 
 1. Open up an instance of VS Code
-2. In the bottom left of your window you should see a little blue and white icon, click on this
+2. In the bottom left of your window you should see a little green and white icon, click on this
 3. Now there should be a menu that appeared in the top middle of your VS Code instance
 4. Click on the "Remote-SSH: Connect Current Window to Host..." button
 5. Now click the "Add New SSH Host..." Button
