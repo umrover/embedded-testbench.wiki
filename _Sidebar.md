@@ -27,8 +27,16 @@
 
 
 #### Nucleos
-[Quick Start Guide](Nucleo-Quick-Start) 
+[Intro](Nucleo-Intro)
 
+[Cube IDE](Nucleo-Cube-IDE)
+
+[HAL Drivers](Nucleo-HAL-Drivers)
+
+[Final Thoughts](Nucleo-Final-Thoughts)
+
+[(OLD) Quick Start Guide](Nucleo-Quick-Start) 
+ 
 #### Documentation
 [The README Guide](The-README-Guide)
 
