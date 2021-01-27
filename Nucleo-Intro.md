@@ -1,6 +1,6 @@
 ## Table of Contents
-[About](#about) \
-[Uses in MROVER](#Uses-in-MROVER) \
+[About](#about)  
+[Uses in MROVER](#Uses-in-MROVER)
 
 ### About
 The Nucleo is a development board for the STM32 series microcontrollers manufactured by ST Microelectronics. The STM32 microcontrollers are based on the 32-bit ARM Cortex -M architecture combining high performance and low power for great digital signal processing, real time capabilities, connectivity, etc. The Nucleos generally retail at an incredibly cheap $10.  
