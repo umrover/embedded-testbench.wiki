@@ -17,9 +17,6 @@
 
 [Flashing the SD Card](Flashing-SD-card-for-BeagleBone)
 
-#### Jarvis 
-[General](Jarvis-General)
-
 [Connecting to the Internet](Connecting-a-BeagleBone-to-the-internet)
 
 [Beginner Tutorial](Accelerometer-on-Beaglebone-Black-Tutorial)  
@@ -40,6 +37,9 @@
 
 [(OLD) Quick Start Guide](Nucleo-Quick-Start) 
  
+#### Jarvis 
+[General](Jarvis-General)
+
 #### Documentation
 [The README Guide](The-README-Guide)
 
