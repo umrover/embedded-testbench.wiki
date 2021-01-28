@@ -17,6 +17,9 @@
 
 [Flashing the SD Card](Flashing-SD-card-for-BeagleBone)
 
+#### Jarvis 
+[General](Jarvis-General)
+
 [Connecting to the Internet](Connecting-a-BeagleBone-to-the-internet)
 
 [Beginner Tutorial](Accelerometer-on-Beaglebone-Black-Tutorial)  
