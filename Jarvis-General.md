@@ -13,9 +13,9 @@ with the structure of \
 
 jetson or beaglebone
 <ul>
-  <li>project.ini</li>
   <li>project_folder
     <ul>
+      <li>project.ini</li>
       <li>src
         <ul>
           <li>__main__.py</li>
