@@ -28,13 +28,13 @@ and quick programming of the STM32 microcontroller. The IDE provides a very powe
 
    ### Installing CubeIDE
    1. To install CubeIDE, find and open the downloaded zip folder and click on the .exe file within. This should open up the CubeIDE installer which 
-      looks like the image below. Make sure to click yes on any pop ups that Windows throws to continue the installation. Click "Next".
+      looks like the image below. Make sure to click yes on any pop ups that Windows throws to continue the installation. Click "Next".  
       ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Installer_main.JPG)
    
-   2. Click "I agree" to the terms and conditions page, and choose an installation folder location. Click "Next". 
+   2. Click "I agree" to the terms and conditions page, and choose an installation folder location. Click "Next".   
       ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/installer_folder.JPG)
 
-   3. The "Choose Components" window should pop up, by default both boxes should be checkmarked, leave them be and click "Install".  
+   3. The "Choose Components" window should pop up, by default both boxes should be checkmarked, leave them be and click "Install".    
       ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/installer_components.JPG)
       
 The installation process should begin and CubeIDE will install all necessary packages. Make sure to click Yes to any Windows security prompts that might show up. This process may take awhile.
