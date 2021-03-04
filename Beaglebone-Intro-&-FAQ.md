@@ -80,7 +80,7 @@ The microSD card is now safe to remove
 
 # Enabling Uarts
 On the BBB, check if UARTs are enabled \
-`$ ls /dev/ttyO*` \
+`$ ls /dev/ttyS*` \
 If more than 1 UARTs are listed, UARTs are already enabled. If not, continue with this guide \
 On the BBB, open `/boot/uEnv.txt` in your editor of choice \
 Check for `enable_uboot_cape_universal=1` \
