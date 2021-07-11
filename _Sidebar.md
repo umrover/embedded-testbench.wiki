@@ -29,7 +29,9 @@
 #### Nucleos
 [Intro](Nucleo-Intro)
 
-[Install CubeIDE](Nucleo-Cube-IDE-Install-Guide)
+[Install Cube IDE](Nucleo-Cube-IDE-Install-Guide)
+
+[Cube IDE New Project Guide](Nucleo-New-Project-Tutorial)
 
 [HAL Drivers](Nucleo-HAL-Drivers)
 
