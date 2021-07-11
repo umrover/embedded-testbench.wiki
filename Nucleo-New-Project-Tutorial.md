@@ -11,5 +11,5 @@ If you don't have it install yet, please see [this](https://github.com/umrover/e
 
 ### Guide
 First in the top left go to file->New->STM32 Project\
-![picture](https://imgur.com/a/GBudGZs)
+![picture](https://i.imgur.com/m6uEAAC.png)
 
