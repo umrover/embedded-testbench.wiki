@@ -32,6 +32,6 @@ Here you can name your project whatever you want, but if you are just starting y
 You will then be prompted with this dialogue asking if you want to initialize all peripherals with their default Mode, Select No.\
 ![picture](https://i.imgur.com/vjFfvgG.png)
 
-*** Congrats! You have successfully created a new project in Cube IDE! ***
+** Congrats! You have successfully created a new project in Cube IDE! **
 
 
