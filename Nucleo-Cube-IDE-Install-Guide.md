@@ -50,6 +50,3 @@ Once completed, click "Next", and "Finish". By default a desktop shortcut should
   
   
 **Congratulations you are ready to begin exploring and developing on the STM32CubeIDE!**
-  
-  
-## Navigating CubeIDE  
