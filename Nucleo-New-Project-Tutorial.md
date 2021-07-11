@@ -26,6 +26,7 @@ There should only be one option in the "Boards List" Section, click that and pre
 
 Now you will be prompted with the following window:\
 ![picture](https://i.imgur.com/NvWeXCQ.png)
+
 Here you can name your project whatever you want, but if you are just starting you can call it "Tutorial Project".  Leave everything else as default and click Finish.
 
 You will then be prompted with this dialogue asking if you want to initialize all peripherals with their default Mode, Select No.\
