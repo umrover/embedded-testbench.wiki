@@ -19,7 +19,7 @@ At the top Select the "Board Selector" Option:\
 ![picture](https://i.imgur.com/dNN910K.png)\
 
 Then on the left, in the search bar, type "F303RE":\
-![picture](https://i.imgur.com/AzgJCe6.png)\
+![picture](https://i.imgur.com/gITQXu4.png)\
 
 There should only be one option in the "Boards List" Section, click that and press "Next":\
 ![picture](https://i.imgur.com/D1UwIRH.png)\
