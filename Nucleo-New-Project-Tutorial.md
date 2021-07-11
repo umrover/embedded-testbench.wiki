@@ -11,25 +11,25 @@ If you don't have it install yet, please see [this](https://github.com/umrover/e
 
 ### Guide
 First in the top left go to file->New->STM32 Project\
-![picture](https://i.imgur.com/kPDD3T1.png)\
+![picture](https://i.imgur.com/kPDD3T1.png)
 
 You will be prompted with the following window:\
-![picture](https://i.imgur.com/5k9G3jV.png)\
+![picture](https://i.imgur.com/5k9G3jV.png)
 At the top Select the "Board Selector" Option:\
-![picture](https://i.imgur.com/dNN910K.png)\
+![picture](https://i.imgur.com/dNN910K.png)
 
 Then on the left, in the search bar, type "F303RE":\
-![picture](https://i.imgur.com/gITQXu4.png)\
+![picture](https://i.imgur.com/gITQXu4.png)
 
 There should only be one option in the "Boards List" Section, click that and press "Next":\
-![picture](https://i.imgur.com/D1UwIRH.png)\
+![picture](https://i.imgur.com/D1UwIRH.png)
 
 Now you will be prompted with the following window:\
-![picture](https://i.imgur.com/NvWeXCQ.png)\
-Here you can name your project whatever you want, but if you are just starting you can call it "Tutorial Project".  Leave everything else as default and click Finish.\
+![picture](https://i.imgur.com/NvWeXCQ.png)
+Here you can name your project whatever you want, but if you are just starting you can call it "Tutorial Project".  Leave everything else as default and click Finish.
 
 You will then be prompted with this dialogue asking if you want to initialize all peripherals with their default Mode, Select No.\
-![picture](https://i.imgur.com/vjFfvgG.png)\
+![picture](https://i.imgur.com/vjFfvgG.png)
 
 *** Congrats! You have successfully created a new project in Cube IDE! ***
 
