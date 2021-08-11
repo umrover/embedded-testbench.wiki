@@ -21,26 +21,34 @@ STM32 Nucleo-64 Development Board with STM32F303RE MCU
 ## Software
 
 Cube IDE (see Install Cube IDE page)
+
 Language: C [Helpful Documentation](https://www.w3schools.in/c-tutorial/intro/)
 
 ## Useful Resources
 You may or may not need all of these links.
+
 [Board Reference Manual](https://usermanual.wiki/Pdf/stm32f303referencemanualdatasheetenDM00043574.861577074/view)
+
 [Chip Datasheet](https://www.st.com/resource/en/datasheet/stm32f303re.pdf)
+
 [Hal-Driver](https://www.st.com/resource/en/user_manual/dm00105879-description-of-stm32f4-hal-and-ll-drivers-stmicroelectronics.pdf)
+
 [Pinout](https://os.mbed.com/platforms/ST-Nucleo-F303RE/)
 
 ## Starter Code
+
 In order to first get started, you’ll need to first start a new project and get all the starter code. 
 Please refer to the Cube IDE New Project Guide page and follow the instructions to create a new project.
 
 ## Getting used to Cube IDE
 
 So you're going to need to know which files to be working on.
+
 For most projects, you'll be working with the .ioc and the main.c files.
 For the .ioc file, you'll need to configure the pins that are relevant to what you are working on.
 
 For the main.c file, you'll also need to know where to write all your code.
+
 A good rule of thumb is to only put your code in between where it says 
 `USER CODE BEGIN` and `USER CODE END`.
 This is necessary because otherwise, the automatic code generation from the Cube IDE
@@ -60,8 +68,16 @@ Here are some questions to get you started:
 * Are those pins activated on the .ioc file?
 * Have you looked through the HAL drivers to see how to read from and write to pins?
 
-If you have questions, please feel free to ask any of the subteam leads or even the members.
+If you have questions, please feel free to ask any of the sub-team leads or even the members.
 
 # Testing
-Build and run your program (put pics). Now press down on the button and see if the LED properly lights up.
-If you need help debugging, feel free to ask any of the subteam leads or any of the other members.
+Build and run your program.
+
+In order to build and run your program, first start by saving all the files you worked on (the Ctrl + S shortcut should suffice).
+Then, on the top, navigate to Project, and then click Build Project. You can also click Build All (and when doing this, you can instead
+use the Ctrl + B shortcut). After you have built the project, then, on the top, navigate to Run and click Run. 
+If the Cube IDE asks you to generate code, press OK. Now, the program should be running.
+
+Now press down on the button and see if the LED properly lights up.
+
+If you need help debugging, feel free to ask any of the sub-team leads or any of the other members.
