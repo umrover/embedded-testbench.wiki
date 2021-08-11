@@ -33,6 +33,8 @@
 
 [Cube IDE New Project Guide](Nucleo-New-Project-Tutorial)
 
+[Nucleo Tutorial](Nucleo-Tutorial)
+
 [HAL Drivers](Nucleo-HAL-Drivers)
 
 [Final Thoughts](Nucleo-Final-Thoughts)
