@@ -68,7 +68,7 @@ See below for where to put the code.
 ![alt text](https://i.imgur.com/ivjVPh3.png)
 
 As for where to write the loop code, you should put it inside the `while (1)` loop and 
-put it write after `USER CODE BEGIN 3`.
+put it right after `USER CODE BEGIN 3`.
 See below for where to put the code.
 
 ![alt text](https://i.imgur.com/2iirVfH.png)
