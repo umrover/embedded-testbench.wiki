@@ -31,7 +31,7 @@ You may or may not need all of these links.
 
 [Chip Datasheet](https://www.st.com/resource/en/datasheet/stm32f303re.pdf)
 
-[Hal-Driver](https://www.st.com/resource/en/user_manual/dm00105879-description-of-stm32f4-hal-and-ll-drivers-stmicroelectronics.pdf)
+[Hal-Driver](https://www.st.com/resource/en/user_manual/dm00122016-description-of-stm32f3-hal-and-low-layer-drivers-stmicroelectronics.pdf)
 
 [Pinout](https://os.mbed.com/platforms/ST-Nucleo-F303RE/)
 
