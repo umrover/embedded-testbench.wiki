@@ -32,6 +32,9 @@ Here you can name your project whatever you want, but if you are just starting y
 You will then be prompted with this dialogue asking if you want to initialize all peripherals with their default Mode, Select No.\
 ![picture](https://i.imgur.com/vjFfvgG.png)
 
+Once your project loads in you will have to generate code to get the main.c file and HAL drivers downloaded.  You can do that by either pressing `alt+k` or by going up to project and clicking generate code.\
+![picture](https://i.imgur.com/S7VGIrB.png)
+
 **Congrats! You have successfully created a new project in Cube IDE!**
 
 
