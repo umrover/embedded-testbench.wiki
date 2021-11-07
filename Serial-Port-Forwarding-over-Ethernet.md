@@ -17,7 +17,11 @@
    b. Depending on your application you might not need this step, but you should be able to access the serial port via that file
 
 ## References
-[Source](http://www.anites.com/2017/11/socat.html)
+[Source](http://www.anites.com/2017/11/socat.html) \
+[socat man](https://linux.die.net/man/1/socat) \
+[basic tutorial](https://www.redhat.com/sysadmin/getting-started-socat) \
+[Another option to try if above doesn't work](https://superuser.com/questions/614494/redirect-serial-com-to-tcp-port)
+
 
 
 
