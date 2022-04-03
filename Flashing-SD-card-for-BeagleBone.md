@@ -103,9 +103,15 @@ This guide will take you through the steps required to flash the Debian OS onto 
     9. reboot the BeagleBone
     10. `$ sudo resize2fs /dev/mmblk0p1`
 
-13. On the BeagleBone, bootstrap Jarvis
+13. Run the beaglebone ansible script
+    1. cd to mrover-workspace/ansible
+    2. Make sure ansible is installed
+       1. `$ sudo apt install ansible`
+    2. `$ ansible-playbook -K -i "localhost," -c local beaglebone.yml --extra-vars "num=2"`
+
+14. On the BeagleBone, bootstrap Jarvis
 
     1. `$ cd ~/mrover-workspace`
     2. `$ ./jarvis`
 
-14. Congrats! The BeagleBone should be all setup and ready to go
+15. Congrats! The BeagleBone should be all setup and ready to go
