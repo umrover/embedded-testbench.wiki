@@ -106,7 +106,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
 12b. Alternatively just run `$ sudo /opt/scripts/tools/grow_partition.sh`
 
 13. Run the beaglebone ansible script
-    1. cd to mrover-workspace/ansible
+    1. clone https://github.com/umrover/embedded-testbench/tree/beaglebone-ansible-setup
     2. Make sure ansible is installed
        1. `$ sudo apt install ansible`
     2. `$ ansible-playbook -K -i "localhost," -c local beaglebone.yml --extra-vars "num=2"`
