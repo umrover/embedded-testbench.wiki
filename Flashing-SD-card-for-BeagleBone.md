@@ -51,7 +51,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
 7. On the BeagleBone Enable UARTS
 
-   1. `$ ls /dev/tty0*`
+   1. `$ ls /dev/ttyO*`
       1. If more than 1 UARTs are listed, UARTs are already enabled, go to step 9 of main guide, else follow the rest of this subsection
    2. Open `/boot/uEnv.txt` in your editor of choice
       1. Check for `enable_uboot_cape_universal=1`
@@ -82,7 +82,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
 
     1. `$ sudo apt update`
     2. `$ sudo apt install python3 python3-pip picocom git cmake python3-venv -y`
-    3. `$ sudo apt get upgrade`
+    3. `$ sudo apt-get upgrade`
 
 11. Clone `mrover-workspace` onto the BeagleBone in the home directory
 
