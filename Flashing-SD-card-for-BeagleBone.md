@@ -102,6 +102,7 @@ This guide will take you through the steps required to flash the Debian OS onto 
     8. enter `w` to write changes
     9. reboot the BeagleBone
     10. `$ sudo resize2fs /dev/mmblk0p1`
+
 12b. Alternatively just run `$ sudo /opt/scripts/tools/grow_partition.sh`
 
 13. Run the beaglebone ansible script
