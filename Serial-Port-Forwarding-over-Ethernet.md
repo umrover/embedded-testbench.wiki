@@ -16,6 +16,10 @@
    a. For some reason picocom doesn't work, you must use minicom
    b. Depending on your application you might not need this step, but you should be able to access the serial port via that file
 
+### IMPORTANT
+With these commands SPACES are super important, the structure of each commmand is \
+socat <space> <file>,<options separated by comma with NO space> <space> <port>,<options separated by comma with NO space>
+
 ## References
 [Source](http://www.anites.com/2017/11/socat.html) \
 [socat man](https://linux.die.net/man/1/socat) \
