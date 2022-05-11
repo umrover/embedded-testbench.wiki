@@ -18,7 +18,7 @@
 
 ### IMPORTANT
 With these commands SPACES are super important, the structure of each commmand is \
-socat <space> <file>,<options separated by comma with NO space> <space> <port>,<options separated by comma with NO space>
+`socat <space> <file>,<options separated by comma with NO space> <space> <port>,<options separated by comma with NO space>`
 
 ## References
 [Source](http://www.anites.com/2017/11/socat.html) \
