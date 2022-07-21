@@ -7,7 +7,7 @@ This should be a relatively quick tutorial that will teach you how to make a new
 
 ### Software
 You will need to have cubeIDE installed for this :)\
-If you don't have it install yet, please see [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE) install guide
+If you don't have it install yet, please see [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide) install guide
 
 ### Guide
 First in the top left go to file->New->STM32 Project\
