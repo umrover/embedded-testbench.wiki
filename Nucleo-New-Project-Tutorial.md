@@ -13,6 +13,7 @@ If you don't have it install yet, please see [this](https://github.com/umrover/e
 
 ### Guide
 Open up STM32CubeIDE. 
+
 ![image](https://user-images.githubusercontent.com/71603173/186999672-3fe83c5c-db96-4435-b645-04ee23952598.png)
 
 Then, select your desired workspace and click Launch (the default is fine for now).
