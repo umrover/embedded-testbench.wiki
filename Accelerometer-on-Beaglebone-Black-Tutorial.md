@@ -3,9 +3,9 @@ The purpose of this tutorial is to guide you through being able to get readings 
 
 ### Hardware
 * Beaglebone black/green\
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/Beaglebone_black.PNG)
+![image](https://user-images.githubusercontent.com/71603173/187028984-e5cfc1a5-efea-4c51-96be-4238ee85f74a.png)
 * ADXL343 accelerometer\
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/adxl343.PNG)
+![image](https://user-images.githubusercontent.com/71603173/187028992-70a19c23-3cc3-4dfa-b25b-51d546983834.png)
 * At least 4 solid core male-female wires
 * 1 USB A to mini B cable
 
@@ -16,7 +16,7 @@ Language: Python
 
 ### Data Sheets and Pinouts
 Beaglebone Black Pinout\
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/Beaglebone_black_pinout.PNG) \
+![image](https://user-images.githubusercontent.com/71603173/187028998-339ef0c3-8bbf-4c99-81d8-ec90cbd61984.png) \
 [Adxl343 accelerometer datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf)
 
 #### What is a Beaglebone?
@@ -40,7 +40,7 @@ Pin 8: The VIN (voltage in) cable is your positive power terminal. \
 Pin 19: The SCL (serial clock) cable is your clock cable. \
 Pin 20: The SDA (serial data) cable is your data communication cable. \
 Refer to the following wiring diagram: \
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/axdl343_wiring.jpg)
+![image](https://user-images.githubusercontent.com/71603173/187029004-fc6b9abb-815b-41e2-a159-e2009281afba.png)
 
 ### Starter code
 To get the started code, open up a new terminal window, clone the embedded test bench repository, and make a beaglebone tutorial branch\
@@ -58,7 +58,7 @@ A register is a direction to a place on a device such as the accelerometer that 
 This is the address that allows us to specify which I2C device we are querying since a master device can have multiple slaves.
 The accelerometer I2C address and registers we will need to write to and read from are summarized here. They are typically written in hexadecimal.
 Useful addresses and registers. These come from the adxl343 datasheet.
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/adxl343_usefull_reg.PNG)
+![image](https://user-images.githubusercontent.com/71603173/187029012-345eed90-5d60-4e66-911d-1b080bbc2c32.png)
 
 #### What is LSB and MSB?
 The Most Significant Bit and Least Significant Bit are a way for the data to be separated by significance. To get a full reading from the accelerometer, we must combine these two numbers. Essentially the data is split into two pieces and these are in two separate registers on the device. \
@@ -90,7 +90,7 @@ Take a look at page 23 of the datasheet under 'POWER_CTL(Read/Write)' \
 Listed next to it is 0x2D, which is the hex value of the register we want to write to. 
 
 How do you know what hexadecimal data to set that register to be? You have to take a further look at the register. \
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/axdl343_register_0x2D.PNG) \
+![image](https://user-images.githubusercontent.com/71603173/187029021-55011d31-57e8-44f6-ba08-55f865c9f4ed.png) \
 This is a picture from the datasheet. It shows us that register 0x2D is an 8 bit register, and labels each bit. \
 Below this on page 26/27 of the datasheet is a description of each bit, and what setting it to be a 0 or 1 means.
 
@@ -103,7 +103,7 @@ Bit 4, the AUTO_SLEEP bit, automatically puts the device into sleep mode if it d
 if the link bit is a zero this bit must also be set to 0. 
 
 Below is a description of bit 3, the Measure bit. \
-![picture](https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/adxl343_measurment_bit.PNG)\
+![image](https://user-images.githubusercontent.com/71603173/187029031-6fc9fb03-5297-4137-9190-27e06a61c811.png)\
 According to the description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. 
 
 Bit 2, the Sleep bit, puts the device into sleep mode if it is set to 1, so we want to set this to 0. 
@@ -112,7 +112,7 @@ Bits 1 and 0, the Wakeup bits control the frequency of readings in sleep mode, w
 (since there are two of them).
 
 More in depth descriptions are in the datasheet. \
-<img src="https://github.com/umrover/embedded-testbench/blob/tutorials/beaglebone_tutorial/pics/register_write_example.jpeg" alt="Write" width="350"/>
+![image](https://user-images.githubusercontent.com/71603173/187029033-cba385a5-51d5-452b-b5bd-b266f6435be6.png)
 
 Overall, this gives us a bit string of `00001000` which is what we want to set the register to be. \
 For ease of readability we usually send this over as a base 16 hexidecimal value. Our bit string is currently in binary (base 2) \
