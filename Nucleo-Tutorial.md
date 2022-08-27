@@ -1,9 +1,9 @@
 # About
 
-This tutorial is intended to get you more familiar with a nucleo 
+This tutorial is intended to get you more familiar with a Nucleo 
 (with STM32F303RE MCU) and the Cube IDE. 
-You will be asked to develop code such that the LED on the nucleo
-will light up whenever the nucleo’s button is pressed down.
+You will be asked to develop code such that the LED on the Nucleo
+will light up whenever the Nucleo’s button is pressed down.
 
 Just as a reminder, if you have any questions, feel free to reach out to any
 of the ESW leads or members. This project isn't meant to be high-stakes,
@@ -30,7 +30,7 @@ Open up Cube IDE and create a new project called tutorial by following the steps
 
 When creating a new project, the pins are not configured by default. This matters because on the Nucleo, the button and the LED are already connected to a particular pin so we need to change the pin's functionality if we want to use it. In order to determine which pins are connected to the button and the LED, one can visit [this](https://os.mbed.com/platforms/ST-Nucleo-F303RE/) page.
 
-On this page, you will find some pinouts. Based on the pinout, you should be able to tell that the button is connected to pin PC13 and that the LED is connected to PA5.
+On this page, you will find some pinouts. Based on the pinouts, you should be able to tell that the button is connected to pin PC13 and that the LED is connected to PA5.
 
 ![image](https://user-images.githubusercontent.com/71603173/187024871-c22edfd3-2b5b-474c-9d74-c258e3fecd1c.png)
 
@@ -82,11 +82,13 @@ See below for a demo on how we can access data in our case.
 
 ![image](https://user-images.githubusercontent.com/71603173/187026399-f7aaea9b-1071-4b00-bc8c-94914f84419c.png)
 
+When reading in the pin state PC13, do note that the value read depends on if the button is pushed down or released AND if the button is active low or active high. Active low means that when the button is pushed down (i.e. when it is active), then the value returned is a logical 0 (i.e. the value is low). In our case, the button is active low.
+
 Based on this information, you should now be able to implement logic on how to link the button to the LED. If you need additional resources, you may choose to refer to [this](https://medium.com/vicara-hardware-university/stm32-guide-gpio-and-buttons-8303e6c8cb44) guide on how to GPIO pins and buttons. Also, you are always welcome to ask another member for help!
 
 After writing your code, you will most certainly want to build and run your program on actual hardware.
 
-Connect an Nucleo board with an STM32F303RE to your computer via USB. Ask an experienced member or your subteam lead if you need assistance in obtaining such hardware.
+Connect an Nucleo board with an STM32F303RE to your computer via USB. Ask an experienced member or the ESW lead if you need assistance in obtaining such hardware.
 
 Before building your program, ensure that all relevant files have been saved to ensure that code generation has been done. 
 
@@ -104,7 +106,7 @@ Once your project has built successfully, you will now want to flash the code on
 
 Now press down on the button and see if the LED properly lights up. If they do, congratulations! You have completed your first ESW project!
 
-Be sure to show a demo of your project to your subteam lead.
+Be sure to show a demo of your project to the ESW lead.
 
 If you need help debugging, feel free to ask any of the sub-team leads or any of the other members.
 
