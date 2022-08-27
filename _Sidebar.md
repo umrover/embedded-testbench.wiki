@@ -35,9 +35,9 @@
 
 [Cube IDE New Project Guide](Cube-IDE-New-Project-Guide)
 
-[Nucleo Tutorial](Nucleo-Tutorial)
+[Nucleo LED Starter Project](Nucleo-LED-Starter-Project)
 
-[Nucleo Accel Tutorial](Nucleo-Accel-Tutorial)
+[Nucleo Accel Starter Project](Nucleo-Accel-Starter-Project)
 
 [HAL Drivers](Nucleo-HAL-Drivers)
 
