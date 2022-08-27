@@ -131,7 +131,7 @@ Our bit string is currently in binary (base 2) so we need to convert it to base 
 With these three pieces of information we can now enable the accelerometer.
 Using write_byte_data you can do this in your accelerometer code like so:
 
-`bus.write_byte_data(<insert i2c address>, <insert register to write to>, <insert hex value to set register to>)`
+```write_byte_data(i2c_dev_address, <insert register to write to>, <insert hex value to set register to>);```.
 
 #### Further Instructions 
 Initialize the sensor, and read x, y, and z data from it. The starter code along with this tutorial has some hints on what to do. Make sure you're taking a close look at the datasheet and all the registers to verify that you are turning the accelerometer on with all the correct bits set in the relevant registers, having it read data correctly, and for what values you need for unit conversions to m/s^2. Feel free to reach out to the ESW lead or other returning members for guidance!
