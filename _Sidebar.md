@@ -31,7 +31,7 @@
 
 [Install Cube IDE](Nucleo-Cube-IDE-Install-Guide)
 
-[Cube IDE New Project Guide](Nucleo-New-Project-Tutorial)
+[Cube IDE New Project Guide](Cube-IDE-New-Project-Guide)
 
 [Nucleo Tutorial](Nucleo-Tutorial)
 
