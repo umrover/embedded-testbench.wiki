@@ -6,14 +6,25 @@ You will be asked to develop code such that the LED on the nucleo
 will light up whenever the nucleo’s button is pressed down.
 
 Just as a reminder, if you have any questions, feel free to reach out to any
-of the ESW leads or members. This tutorial isn't meant to be high-stakes,
+of the ESW leads or members. This project isn't meant to be high-stakes,
 so please reach out if you ever get stuck!
+
+# Instructions
+As mentioned earlier, the goal is to make sure that the button is able to activate the LED. 
+
+As you walk through the guide, keep the following questions in mind:
+
+* Which pin is linked to the button and which pin is linked to the LED?
+* Are those pins activated on the .ioc file?
+* Have you looked through the HAL drivers to see how to read from and write to pins?
+* Do you know which pins have to be read from and which pins need to be written to?
+* Do you know what to write to the pin that needs to be written to and when?
 
 # Requirements
 
 We suggest that you look through the [Intro](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Intro), [Cube IDE Install Guide](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Cube-IDE-Install-Guide), and the [Cube IDE New Project Guide](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide) pages before doing this new project. You may also be interested in checking out the [Quick Start](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Quick-Start) page to learn more about Nucleos.
 
-# Tutorial Part 1
+# Guide
 
 Open up Cube IDE and create a new project called tutorial by following the steps in the [Cube IDE New Project Guide](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide).
 
@@ -37,7 +48,7 @@ On the graphical interface (also called the .ioc file), locate PC13 and click on
 
 The next thing we want to do is set PA5 (which is connected to the LED) to be a GPIO output. This means that we will be able to make the pin either be set to 3.3V (high) or 0V (low). By default, the pin starts off as low.
 
-On the .ioc file, locate PA15 and click on it. Select GPIO_Output to change its configuration. You may need to scroll down a bit. Note that the pin may already be set to GPIO_Output by default, so you may choose to not do anything new.
+On the .ioc file, locate PA5 and click on it. Select GPIO_Output to change its configuration. You may need to scroll down a bit. Note that the pin may already be set to GPIO_Output by default, so you may choose to not do anything new.
 
 ![image](https://user-images.githubusercontent.com/71603173/187025293-8a33787e-d418-403d-bcd9-f4712445e639.png)
 
@@ -51,88 +62,56 @@ You may also see a window asking about opening the associated perspective. Click
 
 ![image](https://user-images.githubusercontent.com/71603173/187025545-51bc7c08-041a-4a66-80dc-881a238e9407.png)
 
+We have now successfully configured our pins and generated the code for it. Now it is time to write the logic to link the button and the LED together.
+
+Begin by opening up the Src/main.c file.
+
+![image](https://user-images.githubusercontent.com/71603173/187025970-833b8ae5-90ef-4ddc-ba08-8142c90febae.png)
+
+When writing code, you will only want to write in specific sections. A good rule of thumb is to only put your code in between where it says 
+`USER CODE BEGIN` and `USER CODE END`. This is necessary because otherwise, the automatic code generation from the Cube IDE
+will overwrite and delete your code.
+
+![image](https://user-images.githubusercontent.com/71603173/187026017-329a2cf3-b442-4004-b9d0-447986f27ceb.png)
+
+We will be using the HAL library so that we can call a single function to perform operations such as reading digital input and writing digital output.
+
+The HAL functions that we are interested in are `HAL_GPIO_ReadPin(gpio-port, gpio-pin)` and `HAL_GPIO_WritePin(gpio-port, gpio-pin, pin-state)`.
+
+See below for a demo on how we can access data in our case.
+
+![image](https://user-images.githubusercontent.com/71603173/187026399-f7aaea9b-1071-4b00-bc8c-94914f84419c.png)
+
+Based on this information, you should now be able to implement logic on how to link the button to the LED. If you need additional resources, you may choose to refer to [this](https://medium.com/vicara-hardware-university/stm32-guide-gpio-and-buttons-8303e6c8cb44) guide on how to GPIO pins and buttons. Also, you are always welcome to ask another member for help!
+
+After writing your code, you will most certainly want to build and run your program on actual hardware.
+
+Connect an Nucleo board with an STM32F303RE to your computer via USB. Ask an experienced member or your subteam lead if you need assistance in obtaining such hardware.
+
+Before building your program, ensure that all relevant files have been saved to ensure that code generation has been done. 
+
+Then, build your project by either using the keyboard shortcut Ctrl + B or by clicking Project -> Build All or Project -> Build Project. 
+
+![image](https://user-images.githubusercontent.com/71603173/187026630-70fd8f18-5e86-4dc6-8172-4ef7284ed50e.png)
+
+After building your project, you will see the console which will tell you whether or not your project built successfully. As long as there are no errors, then your project built successfully. You should also look over the warnings if you have any since those hint at potential problems in your code.
+
+![image](https://user-images.githubusercontent.com/71603173/187026679-b2c141a5-bc19-42bc-bbeb-b328746ddd26.png)
+
+Once your project has built successfully, you will now want to flash the code onto your Nucleo and let it run. Click on Run -> Run. Make sure that your Nucleo device is connected to your computer via USB or else this will not work.
+
+![image](https://user-images.githubusercontent.com/71603173/187026727-ed899673-5d2f-4e45-a1f8-ba794714ba96.png)
+
+Now press down on the button and see if the LED properly lights up. If they do, congratulations! You have completed your first ESW project!
+
+Be sure to show a demo of your project to your subteam lead.
+
+If you need help debugging, feel free to ask any of the sub-team leads or any of the other members.
+
 ## Useful Resources
-You may or may not need all of these links.
+You may or may not need all of these links in the future.
 
 [Board Reference Manual](https://usermanual.wiki/Pdf/stm32f303referencemanualdatasheetenDM00043574.861577074/view)
 [Chip Datasheet](https://www.st.com/resource/en/datasheet/stm32f303re.pdf)
 [Hal-Driver](https://www.st.com/resource/en/user_manual/dm00122016-description-of-stm32f3-hal-and-low-layer-drivers-stmicroelectronics.pdf)
 [Pinout](https://os.mbed.com/platforms/ST-Nucleo-F303RE/)
-
-## Getting used to Cube IDE
-
-Before jumping straight into the project, you'll need to know what you'll first need
-to get used to Cube IDE.
-So, for starters, you're going to need to know which files to be working on.
-
-For most projects, you'll be working with the .ioc and the main.c files. 
-These files can be accessed in the Project Explorer, as seen in the following image.
-
-![alt text](https://i.imgur.com/1cJE0NQ.png)
-
-For the .ioc file, you'll need to configure the pins that are relevant to what you are working on.
-
-For the main.c file, you'll also need to know where to write all your code.
-
-A good rule of thumb is to only put your code in between where it says 
-`USER CODE BEGIN` and `USER CODE END`.
-This is necessary because otherwise, the automatic code generation from the Cube IDE
-will overwrite and delete your code.
-
-Other than that, there are some other guidelines on where to write your code.
-As for where to initialize your variables, you can first declare them right after `USER CODE BEGIN PV`
-and then later initialize them in the main function right after where it says `USER CODE BEGIN Init`.
-See below for where to put the code.
-
-![alt text](https://i.imgur.com/ivjVPh3.png)
-
-As for where to write the loop code, you should put it inside the `while (1)` loop and 
-put it right after `USER CODE BEGIN 3`.
-See below for where to put the code.
-
-![alt text](https://i.imgur.com/2iirVfH.png)
-
-Now that you know all of this, you can get started working on the code!
-If you have any questions or if you get stuck anywhere, be sure to reach out to any of the sub-team leads or members for help!
-
-# Instructions
-As mentioned earlier, the goal is to make sure that the button is able to activate the LED. 
-
-Here are some questions to get you started:
-
-* Which pin is linked to the button and which pin is linked to the LED?
-* Are those pins activated on the .ioc file?
-* Have you looked through the HAL drivers to see how to read from and write to pins?
-* Do you know which pins have to be read from and which pins need to be written to?
-* Do you know what to write to the pin that needs to be written to?
-
-If you need help understanding what pins are and what it means to read from or write to them, try
-looking into what GPIO or I/O pins are. 
-
-This [link](https://medium.com/vicara-hardware-university/stm32-guide-gpio-and-buttons-8303e6c8cb44)
-may also be very useful to you.
-
-If you have questions, please feel free to ask any of the sub-team leads or even the members.
-
-# Testing
-Build and run your program.
-
-In order to build and run your program, first start by saving the .ioc file and main.c files you worked on (the Ctrl + S shortcut should suffice).
-This is to ensure that code generation has been done.
-
-Then, on the top, navigate to Project, and then click Build Project. See below for what to click on.
-
-![alt text](https://i.imgur.com/CNQBsj0.png)
-
-You can also click Build All (and when doing this, you can instead
-use the Ctrl + B shortcut). 
-
-After you have built the project, then, on the top, navigate to Run and click Run. See below for what to click on.
-
-![alt text](https://i.imgur.com/xgBWBzI.png)
-
-Now, the program should be running.
-
-Now press down on the button and see if the LED properly lights up.
-
-If you need help debugging, feel free to ask any of the sub-team leads or any of the other members.
