@@ -54,7 +54,7 @@ To get the started code, open up a new terminal window, clone the embedded test 
 `$ cd embedded-testbench`\
 `$ git checkout nucleo-accel-tutorial`\
 ```$ git checkout -b <name>-nucleo-accel-tutorial```\
-Open up the Cube IDE project by opening the folder and double clicking on the .ioc file. Make sure that you already have Cube IDE installed.
+Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
 #### What is a register?
 A register is a direction to a place on a device such as the accelerometer that one can access data from or send commands to. The registers we will be using hold the acceleration data we are looking for. The types of data that can be read and written to each register can be found on the datasheet. You can look up various other addresses on the datasheet.
