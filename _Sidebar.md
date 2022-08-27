@@ -29,20 +29,22 @@
 #### Nucleos
 [Intro](Nucleo-Intro)
 
+[Quick Start Guide](Nucleo-Quick-Start) 
+
 [Install Cube IDE](Nucleo-Cube-IDE-Install-Guide)
 
 [Cube IDE New Project Guide](Cube-IDE-New-Project-Guide)
 
 [Nucleo Tutorial](Nucleo-Tutorial)
 
+[Nucleo Accel Tutorial](Nucleo-Accel-Tutorial)
+
 [HAL Drivers](Nucleo-HAL-Drivers)
 
 [Final Thoughts](Nucleo-Final-Thoughts)
-
-[(OLD) Quick Start Guide](Nucleo-Quick-Start) 
  
-#### Jarvis 
-[General](Jarvis-General)
+#### OLD - Jarvis 
+[OLD - General](Jarvis-General)
 
 #### Documentation
 [The README Guide](The-README-Guide)
