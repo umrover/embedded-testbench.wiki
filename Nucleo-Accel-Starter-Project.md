@@ -1,5 +1,5 @@
 # About
-The purpose of this tutorial is to guide you through being able to get readings from the ADXL343 accelerometer over the I2C bus on a Nucleo.
+The purpose of this starter project is to guide you through being able to get readings from the ADXL343 accelerometer over the I2C bus on a Nucleo.
 
 # Hardware
 * Nucleo STM32F303RE
@@ -169,4 +169,4 @@ Now that you're in the debug mode, you may set breakpoints and run through your 
 TODO - Add to the wiki of how to set breakpoints and read variables..
 
 ### Congratulations!
-You have completed the Accelerometer on Nucleo Tutorial! Contact the ESW lead for further instructions. 
+You have completed the Accelerometer on Nucleo Starter Project! Contact the ESW lead for further instructions. 
