@@ -39,8 +39,6 @@
 
 [Nucleo Accel Starter Project](Nucleo-Accel-Starter-Project)
 
-[HAL Drivers](Nucleo-HAL-Drivers)
-
 [Final Thoughts](Nucleo-Final-Thoughts)
  
 #### OLD - Jarvis 
