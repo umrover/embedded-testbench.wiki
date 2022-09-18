@@ -30,7 +30,7 @@ You may experience some lag after the previous step. Eventually, you will be pro
 ![image](https://user-images.githubusercontent.com/71603173/186999915-d8197e0a-cf00-43e0-a8ce-7c13c3039615.png)
 
 At the top, select the "Board Selector" Option.
-Then on the left, in the search bar, type "F303RE".
+Then on the left, in the text box next to Commercial Part Number, type "F303RE".
 There should only be one option in the "Boards List" Section, click that and press "Next":
 
 ![image](https://user-images.githubusercontent.com/71603173/187000029-9d2cd4f3-c0ed-4dbe-8636-5dea1a1c1054.png)
