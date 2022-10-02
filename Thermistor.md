@@ -46,12 +46,12 @@ https://www.teamwavelength.com/thermistor-basics/
     * The thermistor is also connected to a temperature controller so there's some current going through the thermistor (called bias current). The thermistor needs to send info to the controller through this bias
       * Temperature controller is connected to the cooling/heating system. If the temperature read from the thermistor is too high/low, it'll activate the cooling/heating system to change the temperature to the desired temp
 
-# What does ESW use it for?
-* We use it for the science mission when we boil water
-* It lets us determine the temperature of the boiling water (kinda) so we know when to turn off the heaters once the water's boiled
-			
 * Can be found in:
   * Digital thermometers
   * Cars for measuring oil and coolant temps
   * Oven 
   * Fridge
+
+# What does ESW use it for?
+* We use it for the science mission when we boil water
+* It lets us determine the temperature of the boiling water (kinda) so we know when to turn off the heaters once the water's boiled
