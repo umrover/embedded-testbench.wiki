@@ -39,12 +39,16 @@ https://www.teamwavelength.com/thermistor-basics/
   * A temperature controller is the one monitoring the temperature of the thermistor
       * It takes the sensor info from the thermistor
   * The temperature controller will tell the system when to turn the heater/cooler on/off
-  * Uh for more details check that [link](https://www.teamwavelength.com/thermistor-basics/) again aaaaaa
+  * Uh for more details check that [link](https://www.teamwavelength.com/thermistor-basics/) again
   * But a summary:
     * Thermistor resistance changes depending on temperature
     * The thermistor is connected to some device to measure its temp
     * The thermistor is also connected to a temperature controller so there's some current going through the thermistor (called bias current). The thermistor needs to send info to the controller through this bias
       * Temperature controller is connected to the cooling/heating system. If the temperature read from the thermistor is too high/low, it'll activate the cooling/heating system to change the temperature to the desired temp
+
+# What does ESW use it for?
+* We use it for the science mission when we boil water
+* It lets us determine the temperature of the boiling water (kinda) so we know when to turn off the heaters once the water's boiled
 			
 * Can be found in:
   * Digital thermometers
