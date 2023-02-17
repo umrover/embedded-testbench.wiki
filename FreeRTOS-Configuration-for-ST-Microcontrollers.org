@@ -45,7 +45,7 @@ We can fix this conflict in a few ways, but the easiest is to assign another, un
     - This method of tracking the delay time tends to work the best.
 
 #+BEGIN_EXAMPLE
-void tartTaskName(void *argument)
+void startTaskName(void *argument)
 {
 	TickType_t xLastWakeTime;
 	const TickType_t xFrequency = 5000/portTICK_PERIOD_MS; //VALUE IN MILLISECONDS (i.e. 5000 = 5 sec).
