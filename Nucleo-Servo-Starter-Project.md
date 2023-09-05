@@ -1,7 +1,7 @@
 # About
 
 This project will get you familiar with more features of a Nucleo, namely the timer. 
-By the end of the project you should have an understanding of timers and PWM signals.
+By the end of the project you should have an understanding of timers and PWM (pulse width modulation) signals.
 
 Just as a reminder, if you have any questions, feel free to reach out to any
 of the ESW leads or members. This project isn't meant to be high-stakes,
@@ -35,4 +35,17 @@ Next, under Config (right below Mode), you can edit the prescaler and counter pe
 
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config2.png)
 
+
 # PWM Overview
+
+A timer is used for counting, which works well for producing PWM signals. PWM signal is a digital signal that is set to high and low for a set amount of time. Devices that are controlled by PWM use the fraction that the signal is high for to set something (eg. velocity, position, brightness).
+
+There are 2 parameters that control what type of pulses the output pin can produce, the prescaler (PSC) and the auto-reload register (ARR):
+* PSC: changes the frequency of the clock by dividing it, which adjusts how fast or slow the cycles are. For example, if a clock has a frequency of 8MHz, a PSC of 7 would make the frequency 1 MHz ( Clk/(PSC+1) ).
+* ARR: defines the number of ticks in one cycle, which adjusts how fine the PWM signal can be. For example, if the same clock as the previous example, with the same PSC (so 1MHz) is used with an ARR of 49, then each tick would be 20ns long ( 1ms/(ARR+1) ) and the width of each pulse can increment by 20ns.
+
+Read the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) for the servo and determine what PSC and ARR should be given that the clock frequency of the Nucleo is 72MHz.
+
+
+
+
