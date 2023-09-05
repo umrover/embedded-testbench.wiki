@@ -19,7 +19,7 @@ As mentioned earlier, by the end of the project you should be able to drive a se
 * How could you write your code so that it can easily be adjusted for different pins, different number of servos, etc.?
 
 # Guide
-
+## Setting up the project
 Open up Cube IDE and create a new project called Servo by following the steps in the [Cube IDE New Project Guide](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide).
 
 If the .ioc file is not open already, open it from the Project Explorer located on the left. You should be able to see a graphical interface with the chip on it.
@@ -30,13 +30,13 @@ Changed Channel1 from “Disable” to “PWM Generation CH1”.
 
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config1.png)
 
-
-Next, under Config (right below Mode), you can edit the prescaler and counter period, which are used to specify the PWM signal parameters. 
+## PWM timer configuration
+Under Config (right below Mode), you can edit the prescaler and counter period, which are used to specify the PWM signal parameters. 
 
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config2.png)
 
 
-# PWM Overview
+## PWM Overview
 
 A timer is used for counting, which works well for producing PWM signals. PWM signal is a digital signal that is set to high and low for a set amount of time. Devices that are controlled by PWM use the fraction that the signal is high for to set something (eg. velocity, position, brightness).
 
@@ -47,5 +47,72 @@ There are 2 parameters that control what type of pulses the output pin can produ
 Read the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) for the servo and determine what PSC and ARR should be given that the clock frequency of the Nucleo is 72MHz.
 
 
+Once you have determined and edited the timer config, save the file and generate code. Note: you can always come back to the .ioc to make changes.
+
+## Creating the header file
+Having a Servo object will make it easier to adjust the number servos or where the servos are in the future, so for good practice, we will create a servo object and function prototypes in a header file. 
+
+On the menu to the left, in Core > Inc, create a new header file named servo.h
+
+(insert images here)
+
+Near the top of the header file, copy in the following lines:
+
+#pragma once
+
+#include "stm32f3xx_hal.h"
+
+#include <stdlib.h>
 
 
+Then, create a Servo struct with 3 member variables:
+* TIM_HandleTypeDef *timer : this tells the STM which timer is being used to generate the PWM signal
+* uint32_t channel : this tells the STM which channel is being used for the PWM signal
+* uint32_t *output : this is the address of the output register where the number of ticks that are set to high is stored
+
+Create the function prototypes for the 3 functions that are needed to create and use a Servo object:
+* new_servo
+* initialize_servo
+* set_servo_angle
+
+
+Try to fill out the header on your own, but here are some hints if you get stuck:
+* new_servo should take in parameters and return a Servo*
+* initialize_servo should initialize an existing Servo* to have a certain starting angle
+
+
+## Implementing Servo functions
+
+Now that you have a Servo struct and function prototypes, it's time to implement the functions.
+
+On the menu to the left, in Core > Src, create a new .c file named servo.c
+
+(insert images here)
+
+Don't forget to #include your header file.
+
+Here is an example of what a function that creates a new object should look like in C: 
+
+(insert new_thermistor here)
+
+
+To initialize a servo object, you must initialize the timer used to generate the PWM signal. To do this, use HAL_TIM_PWM_Start(). Find more information about this built-in HAL function [here](http://www.disca.upv.es/aperles/arm_cortex_m3/llibre/st/STM32F439xx_User_Manual/group__tim__exported__functions__group3.html#ga11da9bda53a5d21c293bb01da91e592d)
+
+When implementing set_servo_angle, keep in mind what PWM signal corresponds to what angle. Check back on the [servo datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) to determine this.
+
+
+## Testing your servo functions
+
+Now that you have the functions to create a servo object and change the angles, it's time to test them out in main.c.
+
+Go to main.c and make sure to #include servo.h in the /* USER CODE BEGIN Includes */ section
+
+(insert image)
+
+In the main function, create a new servo object using the new_servo function. Remember to put your code in a USER CODE spot. The timer parameter for new_servo should be a TIM_HandleTypeDef*, so look through main.c and find the name for the TIM_Handle that is being used. The channel parameter should correspond with which timer channel you are using (remember we set our pin to TIM1_CH1). The output parameter is the address of the register that holds the number of ticks that are set high in the output signal. For PWM signals, this is the CCR (compare and capture register), which is a member of the TIM object. Servo's output variable should be &(TIM1->CCR1) if using TIM1 and CH1.
+
+Once you have the servo created, add in the initialize_servo function to initialize the timer and set the starting angle. Then, in the while(1), change the angle of the servo a few times to make sure your set_servo function works and that the PSC and ARR you selected in the .ioc are correct. Between each function call make sure to add a delay (there is a built in HAL function for delays).
+
+When you are satisfied with your code, make sure it builds and then get a Nucleo, a servo, and some jumper cables to test it out!
+
+If you have any questions, don't be afraid to reach out to the ESW lead, SAM(s), or Embedded lead.
