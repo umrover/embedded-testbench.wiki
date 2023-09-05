@@ -27,9 +27,12 @@ If the .ioc file is not open already, open it from the Project Explorer located 
 Select the PC0 pin and change it to TIM1_CH1.
 On the left side of the .ioc file, under Timers, select Tim1.
 Changed Channel1 from “Disable” to “PWM Generation CH1”.
+
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config1.png)
 
+
 Next, under Config (right below Mode), you can edit the prescaler and counter period, which are used to specify the PWM signal parameters. 
+
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config2.png)
 
 # PWM Overview
