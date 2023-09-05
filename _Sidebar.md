@@ -37,6 +37,8 @@
 
 [Nucleo LED Starter Project](Nucleo-LED-Starter-Project)
 
+[Nucleo Servo Starter Project](Nucleo-Servo-Starter-Project)
+
 [Nucleo Accel Starter Project](Nucleo-Accel-Starter-Project)
 
 [Nucleo Spectral Starter Project](Nucleo-Spectral-Starter-Project)
