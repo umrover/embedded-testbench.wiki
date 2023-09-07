@@ -39,6 +39,8 @@
 
 [Nucleo Servo Starter Project](Nucleo-Servo-Starter-Project)
 
+[Nucleo Potentiometer Starter Project](Nucleo-Potentiometer-Starter-Project)
+
 [Nucleo Accel Starter Project](Nucleo-Accel-Starter-Project)
 
 [Nucleo Spectral Starter Project](Nucleo-Spectral-Starter-Project)
