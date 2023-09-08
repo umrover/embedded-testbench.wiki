@@ -27,3 +27,19 @@ Open up Cube IDE and create a new project called Potentiometer by following the 
 
 If the .ioc file is not open already, open it from the Project Explorer located on the left. You should be able to see a graphical interface with the chip on it.
 
+Select PA0 and set it to ADC1_IN1.
+On the menu to the left, under Analog, select ADC1.
+Change IN1 from "Disable" to "IN1 Single-ended".
+
+Leave parameter settings as the default.
+
+## ADC Overview
+
+Many sensor signals are analog, but in order for software to be able to analyze and use the values, they must first be converted to digital signals. 
+ADC's can have different sampling frequencies and errors. However, no matter how good and ADC is, there will always be some error because an analog signal is continuous while digital signals can only be discrete values. The sampling frequency can be changed by the parameters in the .ioc.
+
+## Code
+
+Create a header file for the ADC. An ADC object should have:
+* A pointer to a ADC_HandleTypeDef
+* 
