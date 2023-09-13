@@ -42,8 +42,6 @@
 [Nucleo Accel Starter Project](Nucleo-Accel-Starter-Project)
 
 [Nucleo Spectral Starter Project](Nucleo-Spectral-Starter-Project)
-
-[Final Thoughts](Nucleo-Final-Thoughts)
  
 #### OLD - Jarvis 
 [OLD - General](Jarvis-General)
