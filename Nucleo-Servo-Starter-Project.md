@@ -1,7 +1,7 @@
 # About
 
-This project will get you familiar with more features of a Nucleo, namely the timer. 
-By the end of the project you should have an understanding of timers and PWM (pulse width modulation) signals.
+This project will get you familiar with more features of a Nucleo, namely the timer. It will also help you get used to using git.
+By the end of the project you should have an understanding of timers and PWM (pulse width modulation) signals. 
 
 Just as a reminder, if you have any questions, feel free to reach out to any
 of the ESW leads or members. This project isn't meant to be high-stakes,
@@ -9,7 +9,7 @@ so please reach out if you ever get stuck!
 
 # Requirements
 
-If you haven't already, please complete the [LED Project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project) and show it to the ESW lead.
+If you haven't already, please complete the [LED Project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-LED-Starter-Project) and show it to the ESW lead. Please also make sure you have git set up, if not, refer to [this wiki page](https://github.com/umrover/mrover-ros/wiki/Intro-to-the-Command-Line-and-Git).
 
 # Instructions
 
@@ -20,10 +20,20 @@ As mentioned earlier, by the end of the project you should be able to drive a se
 
 # Guide
 ## Setting up the project
-Open up Cube IDE and create a new project called Servo by following the steps in the [Cube IDE New Project Guide](https://github.com/umrover/embedded-testbench/wiki/Cube-IDE-New-Project-Guide).
+Since you already have practice creating a project, you will only need to clone a premade Cube project for this project.
 
-If the .ioc file is not open already, open it from the Project Explorer located on the left. You should be able to see a graphical interface with the chip on it.
+To clone the project, go to the "Code" tab and copy the SSH URL.
+(Insert picture)
 
+In your terminal, make a new branch off of the starter-project branch by pasting the following lines:
+
+`$ cd embedded-testbench`\
+`$ git checkout starter-projects`\
+```$ git checkout -b starter/<name>```
+
+Open the Cube project file in the Servo folder (should be called .project), this will take a while to load, if something weird happens please ask for help.
+
+Once the .ioc is open, configure the pins for PWM.
 Select the PC0 pin and change it to TIM1_CH1.
 On the left side of the .ioc file, under Timers, select Tim1.
 Changed Channel1 from “Disable” to “PWM Generation CH1”.
@@ -43,6 +53,9 @@ A timer is used for counting, which works well for producing PWM signals. PWM si
 There are 2 parameters that control what type of pulses the output pin can produce, the prescaler (PSC) and the auto-reload register (ARR):
 * PSC: changes the frequency of the clock by dividing it, which adjusts how fast or slow the cycles are. For example, if a clock has a frequency of 8MHz, a PSC of 7 would make the frequency 1 MHz ( Clk/(PSC+1) ).
 * ARR: defines the number of ticks in one cycle, which adjusts how fine the PWM signal can be. For example, if the same clock as the previous example, with the same PSC (so 1MHz) is used with an ARR of 49, then each tick would be 20ns long ( 1ms/(ARR+1) ) and the width of each pulse can increment by 20ns.
+
+If you are still confused, here's a helpful [slide deck](https://docs.google.com/presentation/d/1eK4ROr9wMi3IOqEUcBABVkFSWsVM56jEgm_zoR2-wio/edit?usp=drive_link) that goes more in depth. 
+
 
 Read the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf) for the servo and determine what PSC and ARR should be given that the clock frequency of the Nucleo is 72MHz.
 
