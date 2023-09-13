@@ -23,7 +23,7 @@ As mentioned earlier, by the end of the project you should be able to drive a se
 Since you already have practice creating a project, you will only need to clone a premade Cube project for this project.
 
 To clone the project, go to the "Code" tab and copy the SSH URL.
-(Insert picture)
+![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/git_clone.png)
 
 In your terminal, make a new branch off of the starter-project branch by pasting the following lines:
 
