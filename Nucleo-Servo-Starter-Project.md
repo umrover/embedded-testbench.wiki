@@ -81,19 +81,19 @@ Near the top of the header file, copy in the following lines:
 
 
 Then, create a Servo struct with 3 member variables:
-* TIM_HandleTypeDef *timer : this tells the STM which timer is being used to generate the PWM signal
-* uint32_t channel : this tells the STM which channel is being used for the PWM signal
-* uint32_t *output : this is the address of the output register where the number of ticks that are set to high is stored
+* `TIM_HandleTypeDef *timer` : this tells the STM which timer is being used to generate the PWM signal
+* `uint32_t channel` : this tells the STM which channel is being used for the PWM signal
+* `uint32_t *output` : this is the address of the output register where the number of ticks that are set to high is stored
 
 Create the function prototypes for the 3 functions that are needed to create and use a Servo object:
-* new_servo
-* initialize_servo
-* set_servo_angle
+* `new_servo`
+* `initialize_servo`
+* `set_servo_angle`
 
 
 Try to fill out the header on your own, but here are some hints if you get stuck:
-* new_servo should take in parameters and return a Servo*
-* initialize_servo should initialize an existing Servo* to have a certain starting angle
+* `new_servo` should take in parameters and return a Servo*
+* `initialize_servo` should initialize an existing Servo* to have a certain starting angle
 
 
 ## Implementing Servo functions
@@ -128,6 +128,6 @@ In the main function, create a new servo object using the new_servo function. Re
 
 Once you have the servo created, add in the `initialize_servo` function to initialize the timer and set the starting angle. Then, in the `while(1)` loop, change the angle of the servo a few times to make sure your `set_servo` function works and that the PSC and ARR you selected in the .ioc are correct. Between each function call make sure to add a delay (Hint: there is a built in HAL function for delays).
 
-When you are satisfied with your code, make sure it builds and then get a Nucleo, a logic analyzer, and some jumper cables to check your PWM signals. If you think the PWM signals are correct based on the datasheet, you can test your code on a servo. If you are unsure, just ask for help!
+When you are satisfied with your code, make sure it builds and then get a Nucleo, a logic analyzer, and some jumper cables to check your PWM signals. If you think the PWM signals are correct based on the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf), you can test your code on a servo. If you are unsure, just ask for help!
 
 If you have any questions, don't be afraid to reach out to the ESW lead, SAM(s), or Embedded lead.
