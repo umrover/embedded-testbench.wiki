@@ -73,11 +73,11 @@ On the menu to the left, in Core > Inc, create a new header file named servo.h
 
 Near the top of the header file, copy in the following lines:
 
-#pragma once
+`#pragma once`
 
-#include "stm32f3xx_hal.h"
+`#include "stm32f3xx_hal.h"`
 
-#include <stdlib.h>
+`#include <stdlib.h>`
 
 
 Then, create a Servo struct with 3 member variables:
@@ -124,10 +124,10 @@ Go to main.c and make sure to #include servo.h in the /* USER CODE BEGIN Include
 
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/main_include.png)
 
-In the main function, create a new servo object using the new_servo function. Remember to put your code in a USER CODE spot. The timer parameter for new_servo should be a TIM_HandleTypeDef*, so look through main.c and find the name for the TIM_Handle that is being used. The channel parameter should correspond with which timer channel you are using (remember we set our pin to TIM1_CH1). The output parameter is the address of the register that holds the number of ticks that are set high in the output signal. For PWM signals, this is the CCR (compare and capture register), which is a member of the TIM object. Servo's output variable should be &(TIM1->CCR1) if using TIM1 and CH1.
+In the main function, create a new servo object using the new_servo function. Remember to put your code in a USER CODE spot. The timer parameter for `new_servo` should be a `TIM_HandleTypeDef*`, so look through main.c and find the name for the TIM_Handle that is being used. The channel parameter should correspond with which timer channel you are using (remember we set our pin to TIM1_CH1). The output parameter is the address of the register that holds the number of ticks that are set high in the output signal. For PWM signals, this is the CCR (compare and capture register), which is a member of the TIM object. Servo's output variable should be `&(TIM1->CCR1)` if using TIM1 and CH1.
 
-Once you have the servo created, add in the initialize_servo function to initialize the timer and set the starting angle. Then, in the while(1), change the angle of the servo a few times to make sure your set_servo function works and that the PSC and ARR you selected in the .ioc are correct. Between each function call make sure to add a delay (there is a built in HAL function for delays).
+Once you have the servo created, add in the `initialize_servo` function to initialize the timer and set the starting angle. Then, in the `while(1)` loop, change the angle of the servo a few times to make sure your `set_servo` function works and that the PSC and ARR you selected in the .ioc are correct. Between each function call make sure to add a delay (Hint: there is a built in HAL function for delays).
 
-When you are satisfied with your code, make sure it builds and then get a Nucleo, a servo, and some jumper cables to test it out!
+When you are satisfied with your code, make sure it builds and then get a Nucleo, a logic analyzer, and some jumper cables to check your PWM signals. If you think the PWM signals are correct based on the datasheet, you can test your code on a servo. If you are unsure, just ask for help!
 
 If you have any questions, don't be afraid to reach out to the ESW lead, SAM(s), or Embedded lead.
