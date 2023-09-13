@@ -49,11 +49,13 @@ Refer to the following wiring diagram:
 ![image](https://user-images.githubusercontent.com/71603173/187034006-8f80d6db-7a95-4a86-92f3-b80ca14639c1.png)
 
 ### Starter code
+If you have already cloned embedded-testbench for the [Servo starter project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project), you do **not** need to do it again for the accelerometer.
+
 To get the started code, open up a new terminal window, clone the embedded test bench repository, and make a nucleo tutorial branch\
 ```$ git clone https://github.com/umrover/embedded-testbench/``` (if not already cloned)\
 `$ cd embedded-testbench`\
-`$ git checkout nucleo-accel-tutorial`\
-```$ git checkout -b <name>-nucleo-accel-tutorial```\
+`$ git checkout starter-projects`\
+```$ git checkout -b starter/<name>```\
 Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
 #### What is a register?
