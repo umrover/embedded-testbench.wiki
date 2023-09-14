@@ -130,4 +130,21 @@ Once you have the servo created, add in the `initialize_servo` function to initi
 
 When you are satisfied with your code, make sure it builds and then get a Nucleo, a logic analyzer, and some jumper cables to check your PWM signals. If you think the PWM signals are correct based on the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf), you can test your code on a servo. If you are unsure, just ask for help!
 
+# Logic Analyzer
+The simplest method for debugging a digital signal is often to use a logic analyzer. Please install [Logic](https://www.saleae.com/downloads/) on your laptop.
+
+To use Logic, connect PC0 to one of the pins of the logic analyzer and make sure the logic analyzer is grounded to the Nucleo. Then, flash the code and press the play button. If you wrote code in the main while loop to change the servo angle a few times (which you should), you'll notice the signal in Logic changing. 
+Play around with Logic:
+* zoom in and out
+* pause the display
+* mouse over the different signals
+* try to understand what all the different numbers mean
+
+
+# Wiring the Servo
+In order to properly wire the servo, first consult the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf).
+* How much voltage does the servo need?
+* Which wires are signal, power, and ground?
+In order for the signal to work, the servo and the Nucleo must have a common ground. Connect the servo's ground wire to one of the ground pins on the Nucleo, the power to the appropriate power pin on the Nucleo, and the signal wire to PC0.
+
 If you have any questions, don't be afraid to reach out to the ESW lead, SAM(s), or Embedded lead.
