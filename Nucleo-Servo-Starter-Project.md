@@ -135,16 +135,17 @@ The simplest method for debugging a digital signal is often to use a logic analy
 
 To use Logic, connect PC0 to one of the pins of the logic analyzer and make sure the logic analyzer is grounded to the Nucleo. Then, flash the code and press the play button. If you wrote code in the main while loop to change the servo angle a few times (which you should), you'll notice the signal in Logic changing. 
 Play around with Logic:
-* zoom in and out
-* pause the display
-* mouse over the different signals
-* try to understand what all the different numbers mean
+* Zoom in and out
+* Pause the display
+* Mouse over the different parts of the signal
+* Try to understand what all the different numbers mean
 
 
 # Wiring the Servo
 In order to properly wire the servo, first consult the [datasheet](http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf).
 * How much voltage does the servo need?
 * Which wires are signal, power, and ground?
+
 In order for the signal to work, the servo and the Nucleo must have a common ground. Connect the servo's ground wire to one of the ground pins on the Nucleo, the power to the appropriate power pin on the Nucleo, and the signal wire to PC0.
 
 If you have any questions, don't be afraid to reach out to the ESW lead, SAM(s), or Embedded lead.
