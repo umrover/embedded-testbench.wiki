@@ -17,9 +17,9 @@ The purpose of this starter project is to guide you through being able to get re
 
 [ADXL343 accelerometer datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf)
 
-# What is a Nucleo?
+# More Important Nucleo Features
 
-A “Nucleo” is a microcontroller evaluation board manufactured by STM32 to prototype with STM32’s MCUs. Nucleos come with a removable ST-Link debugger/programmer integrated on the board, allowing firmware flashing and extensive debugging options through a simple USB connection. STM32 MCU have a wide range of hardware capabilities, with dedicated internal circuitry for I2C, SPI, UART, timers, and more. Firmware is typically written in C/C++ using STM32’s extremely capable Hardware Abstraction Layer (HAL) libraries, and compiled in STM32’s Cube IDE.
+Nucleos come with a removable ST-Link debugger/programmer integrated on the board, allowing extensive debugging options through a simple USB connection. STM32 MCU have a wide range of hardware capabilities, with dedicated internal circuitry for I2C, SPI, UART, timers, and more.
 Read [this](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Quick-Start) for more information.
 
 # What is an accelerometer?
@@ -30,7 +30,7 @@ I2C offers two-way communication between a device such as the ADXL343 (slave) an
 
 I2C relies on the clock line (SCL) to keep time between the devices connected so that they can communicate at the same rate. The data line (SDA) is a shared data line between the devices.
 
-Each enabled with I2C also has an address. Try to find the address for the ADXL343 accelerometer in the documentation sheet.
+Each device enabled with I2C also has an address. Try to find the address for the ADXL343 accelerometer in the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf).
 
 Read [this](https://learn.sparkfun.com/tutorials/i2c/all) if you want to learn more about I2C.
 
@@ -56,10 +56,11 @@ To get the starter code, open up a new terminal window, clone the embedded test 
 `$ cd embedded-testbench`\
 `$ git checkout starter-projects`\
 ```$ git checkout -b starter/<name>```\
+
 Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
 #### What is a register?
-A register is a direction to a place on a device such as the accelerometer that one can access data from or send commands to. The registers we will be using hold the acceleration data we are looking for. The types of data that can be read and written to each register can be found on the datasheet. You can look up various other addresses on the datasheet.
+A register is a place on a device such as the accelerometer that one can access data from or send commands to. The registers we will be using hold the acceleration data we are looking for. The types of data that can be read and written to each register can be found on the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). 
 
 #### What is an I2C address?
 This is the address that allows us to specify which I2C device we are querying since a master device can have multiple slaves.
@@ -68,12 +69,12 @@ Useful addresses and registers. These come from the adxl343 datasheet.
 ![image](https://user-images.githubusercontent.com/71603173/187029012-345eed90-5d60-4e66-911d-1b080bbc2c32.png)
 
 #### What is LSB and MSB?
-The Most Significant Bit and Least Significant Bit are a way for the data to be separated by significance. To get a full reading from the accelerometer, we must combine these two numbers. Essentially the data is split into two pieces and these are in two separate registers on the device. \
+Having a Most Significant Byte and Least Significant Byte is a way to split up a large data value (something with a lot of digits). To get a full reading from the accelerometer, we must combine these two numbers. Essentially the data is split into two pieces and these are in two separate registers on the device. \
 As an analogy to this, imagine you have the number 2048. In MSB/LSB format it could be split up as 20 and 48. In order to combine the two correctly, you have to shift 20 over 2 decimal places (multiply by 10^2) and then add it to 48.\
 When it comes to retrieving and combining the data of the MSB and LSB registers, the idea is the same. \
 Splitting the data to be sent in two registers allows for higher precision data to be sent. [More in depth info](https://bit-calculator.com/most-and-least-significant-bit).
 
-#### How interface with the register?
+#### How to interface with the register?
 For reading data from registers, some functions are provided to you.
 If you look inside the main.c, you'll see that ```long read_byte_data(uint8_t addr, char cmd)``` and 
 ```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` are provided to you.
