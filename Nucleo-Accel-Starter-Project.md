@@ -61,6 +61,13 @@ To get the starter code, open up a new terminal window, clone the embedded test 
 
 Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
+## Hexadecimal
+Hexadecimal is a numbering system which uses base-16. Unlike our usual base-10 decimal system (0123456789) or the base-2 binary system (01), hexadecimal has a total of 16 different digits (0123456789ABCDEF). We tend to use hexadecimal to express our binary-based ideas because it is easier to read and easy to convert to and from binary. Each hexadecimal digit is equal to four bits (binary digits). For example, Hex number 0xA is equivalent to binary number 0b1010, or decimal number 10.
+
+Most numbers in the datasheet will be expressed in hexadecimal, especially when referring to addresses, memory locations, or registers.
+
+[Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good online converter for going from binary to hex. Go ahead and use that calculator to convert the binary string to hex. A thing to note about hex values is that they are all prefixed by `0x`.
+
 ## What is a register?
 A register is a location on a device such as the accelerometer that one can access data from or send commands to. We will be both writing to and reading from the accelerometer's registers. We will write to registers in order to set up the accelerometer for usage. We will read from registers which hold the acceleration data we are looking for. Descriptions of each register (what data you can read, or what you can do by writing to it) can be found on the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). 
 
@@ -110,72 +117,54 @@ We will perform three writes.
 ### Formatting Output Data
 Before we wake our device, we need to format the output data by writing to the DATA_FORMAT register. How do we know what to write to the register? Each register on the accelerometer has 8 bits. Each bit for a given register controls a particular function, and we can alter the behavior of the device by writing a 0 or 1 to any particular bit of any particular register.
 
+Find the DATA_FORMAT register description in the datasheet. You will see a diagram that looks like this:
+![image](https://github.com/umrover/embedded-testbench/assets/44790167/e6b43394-4b11-45e2-9f46-c88c839e9275)
+
+This diagram shows the breakdown of the register into its specific bits (D7, D6, ... D0). Bits have names associated with their functions. For example, bit 7 (D7) is the SELF_TEST bit. Bits 1 and 0 (D1, D0) both control Range. Bit 4 (D4) is always 0.
+
+You can find descriptions of each bit and what they do below the diagram. 
+
+We need to construct an 8-bit binary number such that when we write it to the DATA_FORMAT register it will set the bits that we want to set. For example, 0b00000000 would set all bits to 0 and 0b11111111 would set all bits to 1.
+
+Note: 0b is a prefix which allows you to use binary literals in the C language. Appending 0b to a number will make C interpret it as a binary string. Use this when you write out any binary in your C programs.
+
+We want to configure the DATA_FORMAT register such that the device is in full resolution mode, right justified mode, and a g range of +-16. The other settings are irrelevant and may be set to 0. Come up with a binary number to write to the register to get these desired behaviors. Ask an ESW member if you need any help. 
+
+Once you have your binary number, set the `data_format_val` constant. You can write it in binary or hex. On the next line, observe that a call to `write_byte_data` writes this value to the DATA_FORMAT register of the accelerometer.
+
+### Clearing the Link Bit
+We clear the link bit of the power control register before continuing. This is done for you and is the next `write_byte_data` call.
+
+### Enter Measurement Mode (Wake Up)
+Now it's time to wake our accelerometer up so that we can begin collecting data.
+
+Find the POWER_CTL register description in the datasheet. We see another register diagram:
+![image](https://github.com/umrover/embedded-testbench/assets/44790167/625e65d1-e834-4fd7-8100-6bbe04e29bae)
+
+This time, we see that our register's bits are controlling different functions. Read through the bit descriptions to understand what each bit does.
+
+All we need to do is wake up the device, or place it into measurement mode. Come up with an 8-bit binary number which will accomplish this, and store it in the `power_ctrl_val` constant. Ask an ESW member if you need help.
+
+On the next line, we call `write_byte_data` again. This time, we write to the POWER_CTL register and cause the device to wake up and begin collecting data.
+
+## Reading data from the accelerometer
+Finally, our sensor is reading acceleration data and we are ready to start retrieving that data from the device's registers.
+
+Look below where you have been working. You will see an infinite loop (`while (1)`). This is not a bug-- we loop forever on purpose because we want to keep collecting data as long as our device is on and working. Inside of the loop, you will see three calls to `get_decimal`. This is a function which reads the appropriate registers on the accelerometer in order to get the sensor data we want. You can see that we call this function three times, for each axis x, y, and z.
+
+`get_decimal` is incomplete. You will need to fill in several sections to make it work properly and return good data to you. Revisit the MSB/LSB section of this tutorial for some guidance. Follow the TODOs inside of the `get_decimal` function and complete the implementation.
 
 
-
-We must use the ```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` function for this.
-As implied by the parameters of the function, we must know three things: 
-- the i2c address of the accelerometer
-- the hexidecimal value of the register we want to write to (or sometimes it is called the command) 
-- the hexidecimal value we want to set that register to be 
-
-
-The register we want to write to is the power&sleep register.
-
-Take a look at page 23 of the datasheet under 'POWER_CTL(Read/Write)'.
-
-Listed next to it is 0x2D, which is the hex value of the register we want to write to. 
-
-How do you know what hexadecimal data to set that register to be? You have to take a further look at the register.
-
-![image](https://user-images.githubusercontent.com/71603173/187029021-55011d31-57e8-44f6-ba08-55f865c9f4ed.png)
-
-This is a picture from the datasheet. It shows us that register 0x2D is an 8 bit register, and labels each bit.
-
-Below this on page 26/27 of the datasheet is a description of each bit, and what setting it to be a 0 or 1 means.
-
-To summarize:
-
-Bits 7 and 6 are automatically set to be zeros.
-
-Bit 5, the Link bit, has to do with interrupts, which we are not using so it can be set to 0. 
-
-Bit 4, the AUTO_SLEEP bit, automatically puts the device into sleep mode if it detects inactivity. It says if the link bit is a zero this bit must also be set to 0. 
-
-Below is a description of bit 3, the Measure bit.
-
-![image](https://user-images.githubusercontent.com/71603173/187029031-6fc9fb03-5297-4137-9190-27e06a61c811.png)
-
-According to the description, in order to place the accelerometer into measurement mode, we need to set that bit to 1. 
-
-Bit 2, the Sleep bit, puts the device into sleep mode if it is set to 1, so we want to set this to 0. 
-
-Bits 1 and 0, the Wakeup bits control the frequency of readings in sleep mode, which is off, so we can leave these as 00 (since there are two of them).
-
-More in depth descriptions are in the datasheet.
-
-![image](https://user-images.githubusercontent.com/71603173/187029033-cba385a5-51d5-452b-b5bd-b266f6435be6.png)
-
-Overall, this gives us a bit string of `00001000` which is what we want to set the register to be.
-
-For ease of readability we usually send this over as a base 16 hexidecimal value.
-Our bit string is currently in binary (base 2) so we need to convert it to base 16. [Here](https://www.rapidtables.com/convert/number/hex-to-decimal.html) is a good online converter for going from binary to hex. Go ahead and use that calculator to convert the binary string to hex. A thing to note about hex values is that they are all prefixed by `0x`.
-
-With these three pieces of information we can now enable the accelerometer.
-Using write_byte_data you can do this in your accelerometer code like so:
-
-```write_byte_data(i2c_dev_address, <insert register to write to>, <insert hex value to set register to>);```.
-
-#### Further Instructions 
+## Further Instructions 
 Initialize the sensor, and read x, y, and z data from it. The starter code along with this tutorial has some hints on what to do. Make sure you're taking a close look at the datasheet and all the registers to verify that you are turning the accelerometer on with all the correct bits set in the relevant registers, having it read data correctly, and for what values you need for unit conversions to m/s^2. Feel free to reach out to the ESW lead or other returning members for guidance!
 
-### Building
+## Building
 Before you test your code you will want to see that it can 'compile' by building the project. If there are any errors, fix them.
 
-### Testing
+## Testing
 Because in this tutorial we do not print the data anywhere, we will have to use the debugger to investigate whether or not the code is working properly. This is good practice for what you may expect to see in the future.
 
-### Debugging in Cube IDE
+## Debugging in Cube IDE
 
 Make sure that your Nucleo is connected to your computer. Also make sure that your project is able to build.
 
@@ -199,7 +188,6 @@ In the future, you may be able to get away with just clicking on Run -> Debug, o
 
 Now that you're in the debug mode, you may set breakpoints and run through your code or pause at any given moment. When paused, we can also see the values of certain variables. We will use this feature to view if the data we are reading for our accelerometer is reasonable.
 
-TODO - Add to the wiki of how to set breakpoints and read variables..
 
-### Congratulations!
+## Congratulations!
 You have completed the Accelerometer on Nucleo Starter Project! Contact the ESW lead for further instructions. 
