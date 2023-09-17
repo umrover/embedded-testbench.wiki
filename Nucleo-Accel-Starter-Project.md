@@ -57,7 +57,7 @@ To get the starter code, open up a new terminal window, clone the embedded test 
 ```$ git clone https://github.com/umrover/embedded-testbench/``` (if not already cloned)\
 `$ cd embedded-testbench`\
 `$ git checkout starter-projects`\
-```$ git checkout -b starter/<name>```\
+```$ git checkout -b starter/<name>```
 
 Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
@@ -85,19 +85,40 @@ Splitting the data to be sent in two registers allows for higher precision data 
 ## How to interface with registers?
 For writing to and reading data from registers, some functions are provided to you.
 
-If you look inside the main.c, you'll see that ```long read_byte_data(uint8_t addr, char cmd)``` and 
-```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` are provided to you.
+If you look inside the main.c, you'll see:
+```long read_byte_data(uint8_t addr, char cmd)``` 
+```void write_byte_data(uint8_t addr, char cmd, uint8_t data)```
 
-The first step of this project is to write to the accelerometer's power&sleep register and get it out of sleep mode. 
+These functions provide wrappers around the underlying I2C transactions between the nucleo and the peripheral. `addr` is the I2C address of the device, `cmd` is the register we want to read from or write to, and for `write_byte_data`, `data` is the data we want to send to the peripheral device.
+
+Take a look through the implementations of these functions to understand how they work.
+
+## Getting Started
+
+The first step of this project is to configure the accelerometer and get it out of sleep mode and into measurement mode, so we can start collecting data.
+
+If you haven't already, find the accelerometer's I2C address on page 16 of the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). Consider the ALT ADDRESS pin to be high. Once you find it, set the `i2c_dev_address` constant in your code.
+
+Several constants are already filled in for you. These all have names such as `x_lsb_reg`, `x_msb_reg`, etc. These are the registers we will read from to retrieve data from the accelerometer.
+
+The setup process for our accelerometer involves writing values to the power control and data format register on the accelerometer. Find the correct hexadecimal values for these registers in the datasheet and fill in the relevant constants. Look in the "Register Map" section of the datasheet starting on page 23 to find the values.
+
+Now that we have all of our registers in place, we can begin the setup process.
+
+We will perform three writes.
+
+### Formatting Output Data
+Before we wake our device, we need to format the output data by writing to the DATA_FORMAT register. How do we know what to write to the register? Each register on the accelerometer has 8 bits. Each bit for a given register controls a particular function, and we can alter the behavior of the device by writing a 0 or 1 to any particular bit of any particular register.
+
+
+
+
 We must use the ```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` function for this.
 As implied by the parameters of the function, we must know three things: 
 - the i2c address of the accelerometer
 - the hexidecimal value of the register we want to write to (or sometimes it is called the command) 
 - the hexidecimal value we want to set that register to be 
 
-The i2c address of the device can be found in the datasheet listed as 'i2c address'. Take a look at page 16 in the datasheet.
-
-For our use case, the ALT ADDRESS pin is grounded. 
 
 The register we want to write to is the power&sleep register.
 
