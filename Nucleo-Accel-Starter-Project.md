@@ -93,10 +93,10 @@ Splitting the data to be sent in two registers allows for higher precision data 
 For writing to and reading data from registers, some functions are provided to you.
 
 If you look inside the main.c, you'll see:
-```long read_byte_data(uint8_t addr, char cmd)``` 
-```void write_byte_data(uint8_t addr, char cmd, uint8_t data)```
+```void i2c_read(uint8_t dev_addr, uint8_t mem_addr, uint8_t* buf, uint16_t size)``` 
+```void i2c_write(uint8_t dev_addr, uint8_t mem_addr, uint8_t* buf, uint16_t size)```
 
-These functions provide wrappers around the underlying I2C transactions between the nucleo and the peripheral. `addr` is the I2C address of the device, `cmd` is the register we want to read from or write to, and for `write_byte_data`, `data` is the data we want to send to the peripheral device.
+These functions provide wrappers around the underlying I2C transactions between the nucleo and the peripheral. `dev_addr` is the I2C address of the device, `mem_addr` is the register we want to read from or write to, `buf` is a buffer (array) containing the data we want to send to the peripheral device OR containing the data we receive back from the device (in the case of a read). `size` is the number of bytes we are sending from or receiving into the buffer.
 
 Take a look through the implementations of these functions to understand how they work.
 
@@ -104,7 +104,7 @@ Take a look through the implementations of these functions to understand how the
 
 The first step of this project is to configure the accelerometer and get it out of sleep mode and into measurement mode, so we can start collecting data.
 
-If you haven't already, find the accelerometer's I2C address on page 16 of the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). Consider the ALT ADDRESS pin to be high. Once you find it, set the `i2c_dev_address` constant in your code.
+If you haven't already, find the accelerometer's I2C address on page 16 of the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). Consider the ALT ADDRESS pin to be low. Once you find it, set the `i2c_dev_address` constant in your code.
 
 Several constants are already filled in for you. These all have names such as `x_lsb_reg`, `x_msb_reg`, etc. These are the registers we will read from to retrieve data from the accelerometer.
 
