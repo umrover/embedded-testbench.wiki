@@ -14,8 +14,9 @@ and quick programming of the STM32 microcontroller. The IDE provides a very powe
    1. Go to this website: [CubeIDE Download Link](https://www.st.com/en/development-tools/stm32cubeide.html) and scroll down to the Get Software box
       ![image](https://user-images.githubusercontent.com/71603173/186998788-2cd78f02-6408-416a-949e-3f8335480d57.png)
 
-   2. Click on "Get latest" for the correct OS you are running. For this walkthrough, we will be using the Windows Installer. For MacOS and Linux, 
-      follow the necessary steps for the corresponding OS. 
+   2. Click on "Select Version -> 1.12.1" for the correct OS you are running. For this walkthrough, we will be using the Windows Installer. For MacOS and 
+      Linux, follow the necessary steps for the corresponding OS. 
+      ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/cube_install.png)
 
    3. Click on Accept for the License pop up and the below window should pop up. Put in your name and email address and check the "I have read and 
       understood" box. For this you do not need to use your umich email address, or if you have an account for my.st.com you can login and continue.
