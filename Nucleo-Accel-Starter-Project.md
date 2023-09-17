@@ -10,7 +10,7 @@ The purpose of this starter project is to guide you through being able to get re
 
 ![image](https://user-images.githubusercontent.com/71603173/187028992-70a19c23-3cc3-4dfa-b25b-51d546983834.png)
 
-* At least 4 solid core female-female wires
+* At least 5 solid core female-female wires
 * 1 USB A to mini B cable
 
 # Data Sheets and Pinouts
