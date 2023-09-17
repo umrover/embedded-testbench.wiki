@@ -62,24 +62,31 @@ To get the starter code, open up a new terminal window, clone the embedded test 
 Open up the Cube IDE project by opening the folder and double clicking on the .project file. Make sure that you already have Cube IDE installed.
 
 #### What is a register?
-A register is a place on a device such as the accelerometer that one can access data from or send commands to. The registers we will be using hold the acceleration data we are looking for. The types of data that can be read and written to each register can be found on the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). 
+A register is a location on a device such as the accelerometer that one can access data from or send commands to. We will be both writing to and reading from the accelerometer's registers. We will write to registers in order to set up the accelerometer for usage. We will read from registers which hold the acceleration data we are looking for. Descriptions of each register (what data you can read, or what you can do by writing to it) can be found on the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL343.pdf). 
 
 #### What is an I2C address?
-This is the address that allows us to specify which I2C device we are querying since a master device can have multiple slaves.
-The accelerometer I2C address and registers we will need to write to and read from are summarized here. They are typically written in hexadecimal.
+A master device can have multiple slaves. Therefore, each slave device needs a distinct address which the master can use to select the correct device to communicate with over the I2C bus.\
+
+The accelerometer I2C address and registers we will need to write to and read from are summarized here. Both device addresses and register locations are typically written in hexadecimal.\
+
 Useful addresses and registers. These come from the adxl343 datasheet.
 ![image](https://user-images.githubusercontent.com/71603173/187029012-345eed90-5d60-4e66-911d-1b080bbc2c32.png)
 
 #### What is LSB and MSB?
-Having a Most Significant Byte and Least Significant Byte is a way to split up a large data value (something with a lot of digits). To get a full reading from the accelerometer, we must combine these two numbers. Essentially the data is split into two pieces and these are in two separate registers on the device. \
-As an analogy to this, imagine you have the number 2048. In MSB/LSB format it could be split up as 20 and 48. In order to combine the two correctly, you have to shift 20 over 2 decimal places (multiply by 10^2) and then add it to 48.\
+We may have to work with data values which are many bytes long. However, sometimes we are restricted to working with just one byte at a time. Therefore, we split large data values into "most significant" and "least significant" bytes.\
+
+The accelerometer returns acceleration values for each axis as a two-byte number. However, each byte of a single reading is stored in a separate register on the accelerometer, so we must read them separately and combine the two numbers. Since we are dealing with binary numbers, we can accomplish this using bitwise operations, such as bitwise left shift (<<) and bitwise OR (|).\
+
+As a decimal analogy to this, imagine you have the number 2048. In MSB/LSB format it could be split up as 20 and 48. In order to combine the two correctly, you have to shift 20 over 2 decimal places (multiply by 10^2) and then add it to 48.\
 When it comes to retrieving and combining the data of the MSB and LSB registers, the idea is the same. \
+
 Splitting the data to be sent in two registers allows for higher precision data to be sent. [More in depth info](https://bit-calculator.com/most-and-least-significant-bit).
 
 #### How to interface with the register?
-For reading data from registers, some functions are provided to you.
+For writing to and reading data from registers, some functions are provided to you.\
+
 If you look inside the main.c, you'll see that ```long read_byte_data(uint8_t addr, char cmd)``` and 
-```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` are provided to you.
+```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` are provided to you.\
 
 The first step of this project is to write to the accelerometer's power&sleep register and get it out of sleep mode. \
 We must use the ```void write_byte_data(uint8_t addr, char cmd, uint8_t data)``` function for this.
