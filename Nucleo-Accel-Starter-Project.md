@@ -36,17 +36,19 @@ Read [this](https://learn.sparkfun.com/tutorials/i2c/all) if you want to learn m
 
 # Wiring and Set up
 
-Pin 20 (GND): The GND (ground) cable is your negative power terminal.
+**Nucleo Pin 20 (GND) --> Accelerometer GND**: The GND (ground) cable is your negative power terminal. 
 
-Pin 16 (3V3): The VIN (voltage in) cable is your positive power terminal.
+**Nucleo Pin 16 (3V3) --> Accelerometer VIN**: The VIN (voltage in) cable is your positive power terminal. 
 
-Pin 17 (PA15): The SCL (serial clock) cable is your clock cable.
+**Nucleo Pin 16 (3V3) --> Accelerometer CS**: The CS pin on the accelerometer must be tied high to Vdd in order to use I2C. You can use the arduino-type 3V3 output on the nucleo or use a breadboard.
 
-Pin 21 (PB7): The SDA (serial data) cable is your data communication cable. 
+**Nucleo Pin 17 (PA15) --> Accelerometer SCL**: The SCL (serial clock) cable is your clock cable.
+
+**Nucleo Pin 21 (PB7) --> Accelerometer SDA**: The SDA (serial data) cable is your data communication cable. 
 
 Refer to the following wiring diagram:
 
-![image](https://user-images.githubusercontent.com/71603173/187034006-8f80d6db-7a95-4a86-92f3-b80ca14639c1.png)
+![187034006-8f80d6db-7a95-4a86-92f3-b80ca14639c1](https://github.com/umrover/embedded-testbench/assets/44790167/cb98c1cf-1e7c-428f-abe7-628198145bae)
 
 ### Starter code
 If you have already cloned embedded-testbench for the [Servo starter project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project), you do **not** need to do it again for the accelerometer.
