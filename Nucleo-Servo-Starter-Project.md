@@ -93,7 +93,8 @@ Create the function prototypes for the 3 functions that are needed to create and
 
 Try to fill out the header on your own, but here are some hints if you get stuck:
 * `new_servo` should take in parameters and return a Servo*
-* `initialize_servo` should initialize an existing Servo* to have a certain starting angle
+* `initialize_servo` should initialize an existing Servo* to have a certain starting angle, it should also start the timer
+* `set_servo_angle` should convert an angle to the number of ticks for the CCR 
 
 
 ## Implementing Servo functions
