@@ -51,7 +51,7 @@ Refer to the following wiring diagram:
 ![187034006-8f80d6db-7a95-4a86-92f3-b80ca14639c1](https://github.com/umrover/embedded-testbench/assets/44790167/cb98c1cf-1e7c-428f-abe7-628198145bae)
 
 ## Starter code
-If you have already cloned embedded-testbench for the [Servo starter project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project), you do **not** need to do it again for the accelerometer.
+If you already cloned embedded-testbench for the [Servo starter project](https://github.com/umrover/embedded-testbench/wiki/Nucleo-Servo-Starter-Project), you do **not** need to do it again for the accelerometer.
 
 To get the starter code, open up a new terminal window, clone the embedded test bench repository, and make a nucleo tutorial branch\
 ```$ git clone https://github.com/umrover/embedded-testbench/``` (if not already cloned)\
