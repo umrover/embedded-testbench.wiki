@@ -27,6 +27,7 @@ To clone the project, go to the "Code" tab and copy the SSH URL.
 
 In your terminal, make a new branch off of the starter-project branch by pasting the following lines:
 
+`$ git clone git@github.com:umrover/embedded-testbench.git`\
 `$ cd embedded-testbench`\
 `$ git checkout starter-projects`\
 ```$ git checkout -b starter/<name>```
