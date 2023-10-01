@@ -43,6 +43,7 @@ Changed Channel1 from “Disable” to “PWM Generation CH1”.
 
 ## PWM timer configuration
 Under Config (right below Mode), you can edit the prescaler and counter period, which are used to specify the PWM signal parameters. 
+
 **I do not recommend copying the PSC and CCR shown in the picture, it'll make your math really hard later on**
 
 ![](https://github.com/umrover/embedded-testbench/blob/master/training/nucleo/quick_start/images/Servo_Timer_Config2.png)
@@ -88,9 +89,11 @@ Then, create a Servo struct with 3 member variables:
 * `uint32_t *output` : this is the address of the output register where the number of ticks that are set to high is stored
 
 To avoid getting errors when using your Servo struct later on, make sure to declare it like this:
-`typedef struct {
+```
+typedef struct {
 	// TODO: fill this in
-} Servo;`
+} Servo;
+```
 
 Create the function prototypes for the 3 functions that are needed to create and use a Servo object:
 * `new_servo`
